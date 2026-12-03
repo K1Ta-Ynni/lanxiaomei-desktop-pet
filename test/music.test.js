@@ -14,6 +14,10 @@ const sequence = { mode: 'sequence', ids: null };
 test('songs include explicit custom music and stay out of default click voices', () => {
   assert.deepEqual(items.filter(isSong).map(item => item.id), ['a', 'b', 'c']);
   assert.deepEqual(items.filter(defaultVoiceSelection).map(item => item.id), ['voice']);
+  for (const group of ['清唱', '伴奏唱歌']) {
+    assert.equal(isSong({ group }), true);
+    assert.equal(defaultVoiceSelection({ group, random: true }), false);
+  }
 });
 
 test('continuous playback loops selected songs and previous uses real playback history', () => {

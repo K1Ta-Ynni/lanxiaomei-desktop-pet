@@ -49,6 +49,7 @@ export class MediaLibrary {
       next[kind].groups = [...new Set(section.groups.map(value => name(value, 40)))];
       next[kind].items = Object.fromEntries(Object.entries(section.items).map(([id, value]) =>
         [id, { label: name(value?.label, 60), category: name(value?.category, 40) }]));
+      if (Array.isArray(section.removed)) next[kind].removed = section.removed.filter(id => typeof id === 'string');
     }
     if (legacy) {
       try { await writeFile(this.path + '.v1-backup.json', await readFile(this.path), { flag: 'wx' }); }
@@ -62,8 +63,25 @@ export class MediaLibrary {
     return items.map(item => ({ ...item, category: item.group || '未分类',
       ...(Object.hasOwn(section.items, item.id) ? section.items[item.id] : {}) }));
   }
+  visible(kind, items) {
+    const removed = new Set(this.state[kind].removed);
+    return items.filter(item => !removed.has(item.id));
+  }
   groups(kind, items) {
     return [...new Set([...this.state[kind].groups, ...this.decorate(kind, items).map(item => item.category)])];
+  }
+  restore(kind, ids) {
+    if (!kinds.includes(kind) || !Array.isArray(ids)) throw new Error('素材恢复请求无效。');
+    const operation = this.saving.catch(() => {}).then(async () => {
+      const next = structuredClone(this.state);
+      const restored = new Set(ids);
+      next[kind].removed = (next[kind].removed || []).filter(id => !restored.has(id));
+      await this.persist(next);
+      this.state = next;
+      return { restored: ids.length };
+    });
+    this.saving = operation;
+    return operation;
   }
   edit(command, getItems) {
     const operation = this.saving.catch(() => {}).then(async () => {
@@ -74,10 +92,11 @@ export class MediaLibrary {
       const groups = this.groups(kind, raw);
       const next = structuredClone(this.state);
       const section = next[kind];
-      if (action === 'editItem' || action === 'resetItem') {
+      if (['editItem', 'resetItem', 'removeItem'].includes(action)) {
         const item = items.find(item => item.id === command.id);
         if (!item) throw new Error('这项素材已不存在，请刷新后重试。');
-        if (action === 'resetItem') delete section.items[item.id];
+        if (action === 'removeItem') section.removed = [...new Set([...(section.removed || []), item.id])];
+        else if (action === 'resetItem') delete section.items[item.id];
         else {
           const category = name(command.category, 40);
           if (!groups.includes(category)) throw new Error('请先创建分类，再移动素材。');

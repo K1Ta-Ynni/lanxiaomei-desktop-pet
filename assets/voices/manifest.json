@@ -3,7 +3,7 @@
     {
       "id": "lanjie_7d6a9f4a308e",
       "label": "niceeeee！",
-      "file": "lanjie/niceeeee！.mp3",
+      "file": "packs/voice/media/niceeeee!.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 3.744,
@@ -12,7 +12,7 @@
     {
       "id": "lanjie_03f37a735b3f",
       "label": "不要啊",
-      "file": "lanjie/不要啊(1).mp3",
+      "file": "packs/voice/media/不要啊.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 2.256,
@@ -21,7 +21,7 @@
     {
       "id": "lanjie_983ee1df97a0",
       "label": "你们不懂",
-      "file": "lanjie/你们不懂(1).mp3",
+      "file": "packs/voice/media/你们不懂.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 0.792,
@@ -30,7 +30,7 @@
     {
       "id": "lanjie_0dec76c13ec2",
       "label": "你干嘛",
-      "file": "lanjie/你干嘛(1).mp3",
+      "file": "packs/voice/media/你干嘛.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 3.264,
@@ -39,7 +39,7 @@
     {
       "id": "lanjie_88c21a5eb911",
       "label": "吸气",
-      "file": "lanjie/吸气 (2).mp3",
+      "file": "packs/voice/media/吸气.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 0.792,
@@ -48,7 +48,7 @@
     {
       "id": "lanjie_f9b7dee719e1",
       "label": "和好",
-      "file": "lanjie/和好(1).mp3",
+      "file": "packs/voice/media/和好.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 7.824,
@@ -57,7 +57,7 @@
     {
       "id": "lanjie_fecb8e51bbc2",
       "label": "哈欠",
-      "file": "lanjie/哈欠(1).mp3",
+      "file": "packs/voice/media/哈欠.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 0.792,
@@ -66,7 +66,7 @@
     {
       "id": "lanjie_6a12c6a80f4c",
       "label": "哎呀！干嘛呀！",
-      "file": "lanjie/哎呀！干嘛呀！(1).mp3",
+      "file": "packs/voice/media/哎呀!干嘛呀!.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 3.648,
@@ -75,7 +75,7 @@
     {
       "id": "lanjie_bc94bdf77a08",
       "label": "唐哭",
-      "file": "lanjie/唐哭/唐哭.mp3",
+      "file": "packs/voice/media/唐哭.mp3",
       "group": "唐哭",
       "text": "",
       "duration": 9.552,
@@ -84,7 +84,7 @@
     {
       "id": "lanjie_1457e2d88f04",
       "label": "唐笑1",
-      "file": "lanjie/唐笑/唐笑1.mp3",
+      "file": "packs/voice/media/唐笑1.mp3",
       "group": "唐笑",
       "text": "",
       "duration": 2.568,
@@ -93,7 +93,7 @@
     {
       "id": "lanjie_4dffcc7a13f0",
       "label": "唐笑2",
-      "file": "lanjie/唐笑/唐笑2.mp3",
+      "file": "packs/voice/media/唐笑2.mp3",
       "group": "唐笑",
       "text": "",
       "duration": 4.176,
@@ -102,7 +102,7 @@
     {
       "id": "lanjie_1cd537341657",
       "label": "神秘笑声",
-      "file": "lanjie/唐笑/神秘笑声.mp3",
+      "file": "packs/voice/media/神秘笑声.mp3",
       "group": "唐笑",
       "text": "",
       "duration": 5.472,
@@ -111,7 +111,7 @@
     {
       "id": "lanjie_10133e115612",
       "label": "老钱风笑",
-      "file": "lanjie/唐笑/老钱风笑.mp3",
+      "file": "packs/voice/media/老钱风笑.mp3",
       "group": "唐笑",
       "text": "",
       "duration": 1.44,
@@ -120,7 +120,7 @@
     {
       "id": "lanjie_01b3a263b391",
       "label": "blg带带我",
-      "file": "lanjie/唱歌/blg带带我.mp3",
+      "file": "packs/accompaniment/media/blg带带我.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 123.816,
@@ -129,7 +129,7 @@
     {
       "id": "lanjie_01d15eb1d7c0",
       "label": "o kg o",
-      "file": "lanjie/唱歌/o kg o.mp3",
+      "file": "packs/accompaniment/media/o kg o.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 186.12,
@@ -138,7 +138,7 @@
     {
       "id": "lanjie_01bcd8d640c2",
       "label": "念蓝师",
-      "file": "lanjie/唱歌/念蓝师.mp3",
+      "file": "packs/accompaniment/media/念蓝师.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 24.912,
@@ -147,7 +147,7 @@
     {
       "id": "lanjie_f740185c614b",
       "label": "捏一把",
-      "file": "lanjie/唱歌/捏一把.mp3",
+      "file": "packs/accompaniment/media/捏一把.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 120.912,
@@ -156,7 +156,7 @@
     {
       "id": "lanjie_fb871b42de9c",
       "label": "砌墙墙",
-      "file": "lanjie/唱歌/砌墙墙.mp3",
+      "file": "packs/accompaniment/media/砌墙墙.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 25.488,
@@ -165,7 +165,7 @@
     {
       "id": "lanjie_1f0ea84d8319",
       "label": "陀螺",
-      "file": "lanjie/唱歌/陀螺.mp3",
+      "file": "packs/accompaniment/media/陀螺.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 110.808,
@@ -174,7 +174,7 @@
     {
       "id": "lanjie_7951db9eae62",
       "label": "雨爱？！",
-      "file": "lanjie/唱歌/雨爱？！.mp3",
+      "file": "packs/accompaniment/media/雨爱_!.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 140.808,
@@ -183,7 +183,7 @@
     {
       "id": "lanjie_1a9e86a127f4",
       "label": "奇怪声音",
-      "file": "lanjie/奇怪声音.mp3",
+      "file": "packs/voice/media/奇怪声音.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 1.728,
@@ -192,7 +192,7 @@
     {
       "id": "lanjie_01abf366592f",
       "label": "妈妈",
-      "file": "lanjie/妈妈(1).mp3",
+      "file": "packs/voice/media/妈妈.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 12.48,
@@ -201,7 +201,7 @@
     {
       "id": "lanjie_14f77c3ba8b6",
       "label": "打嗝",
-      "file": "lanjie/打嗝(1).mp3",
+      "file": "packs/voice/media/打嗝.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 0.384,
@@ -210,7 +210,7 @@
     {
       "id": "lanjie_39c097d695ca",
       "label": "入场1，嘟嘟",
-      "file": "lanjie/新建文件夹/入场1，嘟嘟.mp3",
+      "file": "packs/voice/media/入场1,嘟嘟.mp3",
       "group": "入场语音",
       "text": "",
       "duration": 3.048,
@@ -219,7 +219,7 @@
     {
       "id": "lanjie_2fcc9410a370",
       "label": "入场2，王",
-      "file": "lanjie/新建文件夹/入场2，王.mp3",
+      "file": "packs/voice/media/入场2,王.mp3",
       "group": "入场语音",
       "text": "",
       "duration": 2.256,
@@ -228,7 +228,7 @@
     {
       "id": "lanjie_9216b6c2331c",
       "label": "入场3，zdjd",
-      "file": "lanjie/新建文件夹/入场3，zdjd.mp3",
+      "file": "packs/voice/media/入场3,zdjd.mp3",
       "group": "入场语音",
       "text": "",
       "duration": 6.768,
@@ -237,7 +237,7 @@
     {
       "id": "lanjie_00c8c5cd2d93",
       "label": "入场4，有没有想我",
-      "file": "lanjie/新建文件夹/入场4，有没有想我.mp3",
+      "file": "packs/voice/media/入场4,有没有想我.mp3",
       "group": "入场语音",
       "text": "",
       "duration": 1.152,
@@ -246,7 +246,7 @@
     {
       "id": "lanjie_c8721c66b020",
       "label": "入场5，笨蛋猪宝",
-      "file": "lanjie/新建文件夹/入场5，笨蛋猪宝.mp3",
+      "file": "packs/voice/media/入场5,笨蛋猪宝.mp3",
       "group": "入场语音",
       "text": "",
       "duration": 1.656,
@@ -255,7 +255,7 @@
     {
       "id": "lanjie_f22266a2d4f0",
       "label": "准时宝",
-      "file": "lanjie/新建文件夹/准时宝.mp3",
+      "file": "packs/voice/media/准时宝.mp3",
       "group": "神诵之声",
       "text": "",
       "duration": 34.32,
@@ -264,7 +264,7 @@
     {
       "id": "lanjie_24af371466da",
       "label": "到时说爱我",
-      "file": "lanjie/新建文件夹/到时说爱我.mp3",
+      "file": "packs/accompaniment/media/到时说爱我.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 200.237,
@@ -273,7 +273,7 @@
     {
       "id": "lanjie_657154ca7c94",
       "label": "小小奇迹（特别版）",
-      "file": "lanjie/新建文件夹/小小奇迹（特别版）.mp3",
+      "file": "packs/accompaniment/media/小小奇迹(特别版).mp3",
       "group": "唱歌",
       "text": "",
       "duration": 122.976,
@@ -282,7 +282,7 @@
     {
       "id": "lanjie_5f5d73d134fc",
       "label": "昏头小故事",
-      "file": "lanjie/新建文件夹/昏头小故事.mp3",
+      "file": "packs/voice/media/昏头小故事.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 2.544,
@@ -291,7 +291,7 @@
     {
       "id": "lanjie_7bbe71ade078",
       "label": "珊瑚海",
-      "file": "lanjie/新建文件夹/珊瑚海.mp3",
+      "file": "packs/accompaniment/media/珊瑚海.mp3",
       "group": "唱歌",
       "text": "",
       "duration": 252.71,
@@ -300,7 +300,7 @@
     {
       "id": "lanjie_77a7ba0a4db5",
       "label": "诗朗诵",
-      "file": "lanjie/新建文件夹/诗朗诵.mp3",
+      "file": "packs/voice/media/诗朗诵.mp3",
       "group": "神诵之声",
       "text": "",
       "duration": 32.736,
@@ -309,7 +309,7 @@
     {
       "id": "lanjie_dc811fa923be",
       "label": "阿里嘎多",
-      "file": "lanjie/新建文件夹/阿里嘎多.mp3",
+      "file": "packs/voice/media/阿里嘎多.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 3.384,
@@ -318,7 +318,7 @@
     {
       "id": "lanjie_165b71b5493b",
       "label": "鼠掉了",
-      "file": "lanjie/新建文件夹/鼠掉了.mp3",
+      "file": "packs/voice/media/鼠掉了.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 2.928,
@@ -327,7 +327,7 @@
     {
       "id": "lanjie_ee0f80ba1630",
       "label": "曼波",
-      "file": "lanjie/曼波(1).mp3",
+      "file": "packs/voice/media/曼波.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 1.848,
@@ -336,7 +336,7 @@
     {
       "id": "lanjie_823d5d1e5d67",
       "label": "桶鼠泥",
-      "file": "lanjie/桶鼠泥 (2).mp3",
+      "file": "packs/voice/media/桶鼠泥.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 2.328,
@@ -345,7 +345,7 @@
     {
       "id": "lanjie_802ce22116af",
       "label": "气鼠我了",
-      "file": "lanjie/气鼠我了.mp3",
+      "file": "packs/voice/media/气鼠我了.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 11.208,
@@ -354,7 +354,7 @@
     {
       "id": "lanjie_8b08fef4eabb",
       "label": "洗马达",
-      "file": "lanjie/洗马达 (2).mp3",
+      "file": "packs/voice/media/洗马达.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 3.336,
@@ -363,7 +363,7 @@
     {
       "id": "lanjie_3d297ae8bb3d",
       "label": "米米",
-      "file": "lanjie/米米(1).mp3",
+      "file": "packs/voice/media/米米.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 13.224,
@@ -372,7 +372,7 @@
     {
       "id": "lanjie_a4e03629a463",
       "label": "老婆",
-      "file": "lanjie/老婆(1).mp3",
+      "file": "packs/voice/media/老婆.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 5.4,
@@ -381,7 +381,7 @@
     {
       "id": "lanjie_317fec6a1ba4",
       "label": "预制嗦面",
-      "file": "lanjie/预制嗦面 (2).mp3",
+      "file": "packs/voice/media/预制嗦面.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 2.208,
@@ -390,32 +390,16 @@
     {
       "id": "lanjie_2b504e75a44c",
       "label": "领域展开",
-      "file": "lanjie/领域展开(1).mp3",
+      "file": "packs/voice/media/领域展开.mp3",
       "group": "常用语音",
       "text": "",
       "duration": 0.984,
       "random": true
     },
     {
-      "id": "song_789bd0dbbbaf4a429469bf5e85d900fd",
-      "label": "诗朗诵",
-      "file": "music/song_789bd0dbbbaf4a429469bf5e85d900fd.mp3",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
-      "id": "song_177b299eef7149ce9771f7282f7390db",
-      "label": "准时宝",
-      "file": "music/song_177b299eef7149ce9771f7282f7390db.mp3",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
       "id": "song_041d50547f504ee88e216216e909de5d",
       "label": "Ham",
-      "file": "music/song_041d50547f504ee88e216216e909de5d.mp3",
+      "file": "packs/acapella/media/Ham.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -423,7 +407,7 @@
     {
       "id": "song_a6a80b8bfeec4fc09652927c09198a30",
       "label": "I really want to stay at you house",
-      "file": "music/song_a6a80b8bfeec4fc09652927c09198a30.mp3",
+      "file": "packs/acapella/media/I really want to stay at you house.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -431,7 +415,7 @@
     {
       "id": "song_4a47c51a3a084f9ea5f473481d346ef1",
       "label": "lemon",
-      "file": "music/song_4a47c51a3a084f9ea5f473481d346ef1.mp3",
+      "file": "packs/acapella/media/lemon.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -439,7 +423,7 @@
     {
       "id": "song_37e034a93c924064a17fbd87a4479c6a",
       "label": "magnet",
-      "file": "music/song_37e034a93c924064a17fbd87a4479c6a.mp3",
+      "file": "packs/acapella/media/magnet.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -447,7 +431,7 @@
     {
       "id": "song_6c3dc70e964c4a3ab4b44c5accf74528",
       "label": "Unravel",
-      "file": "music/song_6c3dc70e964c4a3ab4b44c5accf74528.mp3",
+      "file": "packs/acapella/media/Unravel.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -455,7 +439,7 @@
     {
       "id": "song_44491098b3a24f0d8990ff1975b68398",
       "label": "カタオモイ",
-      "file": "music/song_44491098b3a24f0d8990ff1975b68398.mp3",
+      "file": "packs/acapella/media/カタオモイ.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -463,7 +447,7 @@
     {
       "id": "song_1a070bd663114046876298b4164daaa9",
       "label": "爱言叶",
-      "file": "music/song_1a070bd663114046876298b4164daaa9.mp3",
+      "file": "packs/acapella/media/爱言叶.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -471,7 +455,7 @@
     {
       "id": "song_c10a2a79800d429bbd1012a702a5e9c3",
       "label": "春泥棒",
-      "file": "music/song_c10a2a79800d429bbd1012a702a5e9c3.mp3",
+      "file": "packs/acapella/media/春泥棒.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -479,7 +463,7 @@
     {
       "id": "song_8d0fa494bcc84da3b9f564e38de336ae",
       "label": "春擬き",
-      "file": "music/song_8d0fa494bcc84da3b9f564e38de336ae.mp3",
+      "file": "packs/acapella/media/春擬き.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -487,7 +471,7 @@
     {
       "id": "song_b94227681817484b8f0065afceb89fa4",
       "label": "打上花火",
-      "file": "music/song_b94227681817484b8f0065afceb89fa4.mp3",
+      "file": "packs/acapella/media/打上花火.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -495,7 +479,7 @@
     {
       "id": "song_3519368bb9e540fca1f248048bfbb6dc",
       "label": "过火",
-      "file": "music/song_3519368bb9e540fca1f248048bfbb6dc.mp3",
+      "file": "packs/acapella/media/过火.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -503,7 +487,7 @@
     {
       "id": "song_3d02d9bf15054b4db31f62b5b3cdd617",
       "label": "花に亡霊",
-      "file": "music/song_3d02d9bf15054b4db31f62b5b3cdd617.mp3",
+      "file": "packs/acapella/media/花に亡霊.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -511,7 +495,7 @@
     {
       "id": "song_883953cf9e2a494ab5fbdfde654b41e1",
       "label": "晴天",
-      "file": "music/song_883953cf9e2a494ab5fbdfde654b41e1.mp3",
+      "file": "packs/acapella/media/晴天.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -519,7 +503,7 @@
     {
       "id": "song_fb14a8abdb1c4cf0b137a80df5cfdf46",
       "label": "人是猫",
-      "file": "music/song_fb14a8abdb1c4cf0b137a80df5cfdf46.mp3",
+      "file": "packs/acapella/media/人是猫.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -527,7 +511,7 @@
     {
       "id": "song_c7c6f2be649847249157841260f028e1",
       "label": "撒野",
-      "file": "music/song_c7c6f2be649847249157841260f028e1.mp3",
+      "file": "packs/acapella/media/撒野.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -535,7 +519,7 @@
     {
       "id": "song_1fbfc8d847d34a399dfbced14164ccf6",
       "label": "我的悲伤是水做的",
-      "file": "music/song_1fbfc8d847d34a399dfbced14164ccf6.mp3",
+      "file": "packs/acapella/media/我的悲伤是水做的.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -543,7 +527,7 @@
     {
       "id": "song_265443655eb14256a5081cf5903fda75",
       "label": "嘘月",
-      "file": "music/song_265443655eb14256a5081cf5903fda75.mp3",
+      "file": "packs/acapella/media/嘘月.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -551,7 +535,7 @@
     {
       "id": "song_f2992a78d53a4e9f99f8836ff48e3728",
       "label": "雨爱",
-      "file": "music/song_f2992a78d53a4e9f99f8836ff48e3728.mp3",
+      "file": "packs/acapella/media/雨爱.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -559,7 +543,7 @@
     {
       "id": "song_3a25c39e01d74514b3fa266b18e49818",
       "label": "嗦面后的小小奇迹1",
-      "file": "lanjie/唱歌/嗦面后的小小奇迹1.mp3",
+      "file": "packs/accompaniment/media/嗦面后的小小奇迹1.mp3",
       "group": "唱歌",
       "music": true,
       "random": false,
@@ -568,7 +552,7 @@
     {
       "id": "song_f6688bad89b04d72b4235fdf031df229",
       "label": "Always Online",
-      "file": "music/song_f6688bad89b04d72b4235fdf031df229.mp3",
+      "file": "packs/acapella/media/Always Online.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -576,7 +560,7 @@
     {
       "id": "song_b1c1e1800c10417ea696cc351126cc5e",
       "label": "Departures  あなたにおくるアイの歌",
-      "file": "music/song_b1c1e1800c10417ea696cc351126cc5e.mp3",
+      "file": "packs/acapella/media/Departures  あなたにおくるアイの歌.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -584,7 +568,7 @@
     {
       "id": "song_eaa751bf20964c8d939d4b4af46d680a",
       "label": "JANE DOE",
-      "file": "music/song_eaa751bf20964c8d939d4b4af46d680a.mp3",
+      "file": "packs/acapella/media/JANE DOE.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -592,7 +576,7 @@
     {
       "id": "song_74e5ed0283c042bcad0781b1f83e2d6a",
       "label": "Luv（带伴奏rap）",
-      "file": "music/song_74e5ed0283c042bcad0781b1f83e2d6a.mp3",
+      "file": "packs/accompaniment/media/Luv(带伴奏rap).mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -600,7 +584,7 @@
     {
       "id": "song_3c81f9039c854fb6b4d7664595942a62",
       "label": "Slowly 带伴奏",
-      "file": "music/song_3c81f9039c854fb6b4d7664595942a62.mp3",
+      "file": "packs/accompaniment/media/Slowly 带伴奏.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -608,7 +592,7 @@
     {
       "id": "song_f424ba76043c4128b6fa2e74a9bba195",
       "label": "アイロニ",
-      "file": "music/song_f424ba76043c4128b6fa2e74a9bba195.mp3",
+      "file": "packs/acapella/media/アイロニ.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -616,7 +600,7 @@
     {
       "id": "song_e198faaa3e824ab391db4ad88ea5abd6",
       "label": "アスノヨゾラ哨戒班 ",
-      "file": "music/song_e198faaa3e824ab391db4ad88ea5abd6.mp3",
+      "file": "packs/acapella/media/アスノヨゾラ哨戒班.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -624,7 +608,7 @@
     {
       "id": "song_be8c0cea93464a4a8a82c229e9d7bc6a",
       "label": "ソラゴト 带伴奏",
-      "file": "music/song_be8c0cea93464a4a8a82c229e9d7bc6a.mp3",
+      "file": "packs/accompaniment/media/ソラゴト 带伴奏.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -632,7 +616,7 @@
     {
       "id": "song_35d62e84294947eaa7d59e229c39d965",
       "label": "たぶん",
-      "file": "music/song_35d62e84294947eaa7d59e229c39d965.mp3",
+      "file": "packs/acapella/media/たぶん.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -640,7 +624,7 @@
     {
       "id": "song_95a7f7d6f0864d1ebdf8159b74f6aee5",
       "label": "もう少しだけ",
-      "file": "music/song_95a7f7d6f0864d1ebdf8159b74f6aee5.mp3",
+      "file": "packs/acapella/media/もう少しだけ.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -648,7 +632,7 @@
     {
       "id": "song_ab5b950c8a79476484748362d34a8471",
       "label": "不为谁而作的歌",
-      "file": "music/song_ab5b950c8a79476484748362d34a8471.mp3",
+      "file": "packs/acapella/media/不为谁而作的歌.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -656,7 +640,7 @@
     {
       "id": "song_02e1cb4469c94cf78e9e91005536c671",
       "label": "初恋",
-      "file": "music/song_02e1cb4469c94cf78e9e91005536c671.mp3",
+      "file": "packs/acapella/media/初恋.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -664,7 +648,7 @@
     {
       "id": "song_243ca0987d1740dbba56708f0a84343d",
       "label": "春风吹",
-      "file": "music/song_243ca0987d1740dbba56708f0a84343d.mp3",
+      "file": "packs/acapella/media/春风吹.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -672,7 +656,7 @@
     {
       "id": "song_6ce13cd81eae44b18071e34d2a504428",
       "label": "倒带",
-      "file": "music/song_6ce13cd81eae44b18071e34d2a504428.mp3",
+      "file": "packs/acapella/media/倒带.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -680,7 +664,7 @@
     {
       "id": "song_4bfd2dbaeaa54195bd7c1a9b859ba398",
       "label": "靛青宇宙",
-      "file": "music/song_4bfd2dbaeaa54195bd7c1a9b859ba398.mp3",
+      "file": "packs/acapella/media/靛青宇宙.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -688,7 +672,7 @@
     {
       "id": "song_718e3088b81340ffa7da10b23c108ae1",
       "label": "冻结",
-      "file": "music/song_718e3088b81340ffa7da10b23c108ae1.mp3",
+      "file": "packs/acapella/media/冻结.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -696,15 +680,7 @@
     {
       "id": "song_2ae6d820ca4240bfb5a5bb2aa18db077",
       "label": "发如雪",
-      "file": "music/song_2ae6d820ca4240bfb5a5bb2aa18db077.mp3",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
-      "id": "song_9bbc7defb10045df9e34063492b71167",
-      "label": "酣梦于彼岸深红 带伴奏",
-      "file": "music/song_9bbc7defb10045df9e34063492b71167.mp3",
+      "file": "packs/acapella/media/发如雪.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -712,7 +688,7 @@
     {
       "id": "song_93b39224fc7940f7ac0ad098e8d5db50",
       "label": "红色高跟鞋",
-      "file": "music/song_93b39224fc7940f7ac0ad098e8d5db50.mp3",
+      "file": "packs/acapella/media/红色高跟鞋.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -720,7 +696,7 @@
     {
       "id": "song_8ada4abeb05e49679297fbb1a2897d4d",
       "label": "锦鲤抄",
-      "file": "music/song_8ada4abeb05e49679297fbb1a2897d4d.mp3",
+      "file": "packs/acapella/media/锦鲤抄.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -728,7 +704,7 @@
     {
       "id": "song_26d4b09ad8d44292bdb1f9da55135f34",
       "label": "君の知らない物語",
-      "file": "music/song_26d4b09ad8d44292bdb1f9da55135f34.mp3",
+      "file": "packs/acapella/media/君の知らない物語.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -736,7 +712,7 @@
     {
       "id": "song_319e49a3583e4a45a093d394fb4811bd",
       "label": "呢绒梦",
-      "file": "music/song_319e49a3583e4a45a093d394fb4811bd.mp3",
+      "file": "packs/acapella/media/呢绒梦.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -744,7 +720,7 @@
     {
       "id": "song_18c66770de554242aef7f5511c377ea3",
       "label": "起风了",
-      "file": "music/song_18c66770de554242aef7f5511c377ea3.mp3",
+      "file": "packs/acapella/media/起风了.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -752,7 +728,7 @@
     {
       "id": "song_e0ff11f830d44ca9b79cc7ac1b998ec2",
       "label": "霜雪千年",
-      "file": "music/song_e0ff11f830d44ca9b79cc7ac1b998ec2.mp3",
+      "file": "packs/acapella/media/霜雪千年.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -760,7 +736,7 @@
     {
       "id": "song_e8cebb764cdc4127a79e740f5c4ffa4f",
       "label": "她说",
-      "file": "music/song_e8cebb764cdc4127a79e740f5c4ffa4f.mp3",
+      "file": "packs/acapella/media/她说.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -768,7 +744,7 @@
     {
       "id": "song_0e93f0b0e48541b1b7890bde12379024",
       "label": "特别的人",
-      "file": "music/song_0e93f0b0e48541b1b7890bde12379024.mp3",
+      "file": "packs/acapella/media/特别的人.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -776,7 +752,7 @@
     {
       "id": "song_4a0349ddf9d443a0bff8037c2de24b47",
       "label": "天狼星的心脏",
-      "file": "music/song_4a0349ddf9d443a0bff8037c2de24b47.mp3",
+      "file": "packs/acapella/media/天狼星的心脏.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -784,7 +760,7 @@
     {
       "id": "song_e7e99ba6d36d4a0aaff52c0760750d63",
       "label": "停泊的舟 带伴奏",
-      "file": "music/song_e7e99ba6d36d4a0aaff52c0760750d63.mp3",
+      "file": "packs/accompaniment/media/停泊的舟 带伴奏.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -792,7 +768,7 @@
     {
       "id": "song_596864fe9d9c410fba1622ea684f65d2",
       "label": "夏霞",
-      "file": "music/song_596864fe9d9c410fba1622ea684f65d2.mp3",
+      "file": "packs/acapella/media/夏霞.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -800,7 +776,7 @@
     {
       "id": "song_1da21605cac643329d4fe9704ad3ede1",
       "label": "小夜子",
-      "file": "music/song_1da21605cac643329d4fe9704ad3ede1.mp3",
+      "file": "packs/acapella/media/小夜子.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -808,7 +784,7 @@
     {
       "id": "song_8a04f740e9094df189f82a83579c662c",
       "label": "修炼爱情",
-      "file": "music/song_8a04f740e9094df189f82a83579c662c.mp3",
+      "file": "packs/acapella/media/修炼爱情.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -816,7 +792,7 @@
     {
       "id": "song_5d79165eb9754b84a6da75f2a02b1d4f",
       "label": "嘘月（1）",
-      "file": "music/song_5d79165eb9754b84a6da75f2a02b1d4f.mp3",
+      "file": "packs/acapella/media/嘘月(1).mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -824,7 +800,7 @@
     {
       "id": "song_3c20b81a845a422db8731eb6debf237a",
       "label": "夜に駆ける",
-      "file": "music/song_3c20b81a845a422db8731eb6debf237a.mp3",
+      "file": "packs/acapella/media/夜に駆ける.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -832,7 +808,7 @@
     {
       "id": "song_13fedef49d244bdea10337049ea3f1e0",
       "label": "踊り子　带伴奏",
-      "file": "music/song_13fedef49d244bdea10337049ea3f1e0.mp3",
+      "file": "packs/accompaniment/media/踊り子 带伴奏.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -840,7 +816,7 @@
     {
       "id": "song_bdabd57085eb4672b1b4515bd58db6cb",
       "label": "醉赤壁",
-      "file": "music/song_bdabd57085eb4672b1b4515bd58db6cb.mp3",
+      "file": "packs/acapella/media/醉赤壁.mp3",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -848,7 +824,7 @@
     {
       "id": "song_40023dc42f184e19916abe51abe4bda2",
       "label": "Dead man [43721165465]",
-      "file": "music/song_40023dc42f184e19916abe51abe4bda2.m4a",
+      "file": "packs/accompaniment/media/Dead man [43721165465].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -856,7 +832,7 @@
     {
       "id": "song_281e48f2c0c3464abc7d3375dd716cba",
       "label": "kiss me more [43721228951]",
-      "file": "music/song_281e48f2c0c3464abc7d3375dd716cba.m4a",
+      "file": "packs/accompaniment/media/kiss me more [43721228951].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -864,7 +840,7 @@
     {
       "id": "song_6666968299d545da8522922be54ffbc0",
       "label": "爱情买卖 [43721229651]",
-      "file": "music/song_6666968299d545da8522922be54ffbc0.m4a",
+      "file": "packs/accompaniment/media/爱情买卖 [43721229651].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -872,7 +848,7 @@
     {
       "id": "song_d0780ba960404c6c834bb607cbe8b84c",
       "label": "坏女孩 [43721230349]",
-      "file": "music/song_d0780ba960404c6c834bb607cbe8b84c.m4a",
+      "file": "packs/accompaniment/media/坏女孩 [43721230349].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -880,7 +856,7 @@
     {
       "id": "song_3505a922c3eb4f6eb8ad6c1c02577ff0",
       "label": "求佛 [43721231414]",
-      "file": "music/song_3505a922c3eb4f6eb8ad6c1c02577ff0.m4a",
+      "file": "packs/accompaniment/media/求佛 [43721231414].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -888,7 +864,7 @@
     {
       "id": "song_df3da995c36348d9aaf61dbfa7276bad",
       "label": "杀马特遇上洗剪吹 [43721231866]",
-      "file": "music/song_df3da995c36348d9aaf61dbfa7276bad.m4a",
+      "file": "packs/accompaniment/media/杀马特遇上洗剪吹 [43721231866].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -896,7 +872,7 @@
     {
       "id": "song_5f5a7843a7254aeeabb3937b3b0e6b20",
       "label": "死别 [43721293828]",
-      "file": "music/song_5f5a7843a7254aeeabb3937b3b0e6b20.m4a",
+      "file": "packs/accompaniment/media/死别 [43721293828].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -904,7 +880,7 @@
     {
       "id": "song_71d55714c3684477a6acc073d6122f54",
       "label": "小串烧 [43721295734]",
-      "file": "music/song_71d55714c3684477a6acc073d6122f54.m4a",
+      "file": "packs/accompaniment/media/小串烧 [43721295734].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -912,7 +888,7 @@
     {
       "id": "song_82f98aaa332540e894dd5a2b87670b47",
       "label": "遇见 [43721294375]",
-      "file": "music/song_82f98aaa332540e894dd5a2b87670b47.m4a",
+      "file": "packs/accompaniment/media/遇见 [43721294375].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -920,7 +896,7 @@
     {
       "id": "song_27d98bccaf224d87a81f656ece0e75ea",
       "label": "知足 [43721294910]",
-      "file": "music/song_27d98bccaf224d87a81f656ece0e75ea.m4a",
+      "file": "packs/accompaniment/media/知足 [43721294910].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -928,23 +904,7 @@
     {
       "id": "song_2795414ba16b4b289bf0eefd7bf387d6",
       "label": "【蓝半首】爱情讯息 [43059315926]",
-      "file": "music/song_2795414ba16b4b289bf0eefd7bf387d6.m4a",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
-      "id": "song_00773884585644cd9742a47c099b7077",
-      "label": "【蓝世_1967百舰歌切】小小奇迹 [43359471648]",
-      "file": "music/song_00773884585644cd9742a47c099b7077.m4a",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
-      "id": "song_7cdb434039064721981b3f8a0723a3a7",
-      "label": "【蓝世_1967歌切】好心分手 [43246029704]",
-      "file": "music/song_7cdb434039064721981b3f8a0723a3a7.m4a",
+      "file": "packs/accompaniment/media/【蓝半首】爱情讯息 [43059315926].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -952,7 +912,7 @@
     {
       "id": "song_dc67ee64632848ca93795a8e19074381",
       "label": "【蓝世_1967直播歌切】Heart111（她还是太喜欢粉毛了） [43059185031]",
-      "file": "music/song_dc67ee64632848ca93795a8e19074381.m4a",
+      "file": "packs/accompaniment/media/Heart111.m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -960,7 +920,7 @@
     {
       "id": "song_afd5ee3a41fa420c8dc04bd19aff16d3",
       "label": "【蓝世_1967直播歌切】Lily Grace [43491331976]",
-      "file": "music/song_afd5ee3a41fa420c8dc04bd19aff16d3.m4a",
+      "file": "packs/accompaniment/media/Lily Grace.m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -968,7 +928,7 @@
     {
       "id": "song_3c95dcb0a8f14e838f0ddce643c0cade",
       "label": "【蓝世_1967直播歌切】Say So（Japanese ver.) [43719918203]",
-      "file": "music/song_3c95dcb0a8f14e838f0ddce643c0cade.m4a",
+      "file": "packs/accompaniment/media/Say So(日语版).m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -976,7 +936,7 @@
     {
       "id": "song_5d2fcd11254f4af6b7a40b53084b409d",
       "label": "【蓝世_1967直播歌切】Timemachine（feat.aren park） [43059514891]",
-      "file": "music/song_5d2fcd11254f4af6b7a40b53084b409d.m4a",
+      "file": "packs/accompaniment/media/Timemachine.m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -984,7 +944,7 @@
     {
       "id": "song_6a2ec2671d654887bd4e94f7eab9e731",
       "label": "【蓝世_1967直播歌切】Wonderful U [43058531993]",
-      "file": "music/song_6a2ec2671d654887bd4e94f7eab9e731.m4a",
+      "file": "packs/accompaniment/media/Wonderful U.m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -992,7 +952,7 @@
     {
       "id": "song_b2237c7dee4a46baab32e5f46556acc8",
       "label": "【蓝世_1967直播歌切】尘外客 [43182262770]",
-      "file": "music/song_b2237c7dee4a46baab32e5f46556acc8.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】尘外客 [43182262770].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1000,7 +960,7 @@
     {
       "id": "song_e526c650b70b4fbeb89f1aa9128f8dcb",
       "label": "【蓝世_1967直播歌切】待春归 [43182393930]",
-      "file": "music/song_e526c650b70b4fbeb89f1aa9128f8dcb.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】待春归 [43182393930].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1008,7 +968,7 @@
     {
       "id": "song_3ea6ac3557654a4e9c572f015c7d0c42",
       "label": "【蓝世_1967直播歌切】当飞鸟划过天空 [43182526078]",
-      "file": "music/song_3ea6ac3557654a4e9c572f015c7d0c42.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】当飞鸟划过天空 [43182526078].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1016,7 +976,7 @@
     {
       "id": "song_0c21c610bb134a87bad84f5f2cfd9ca0",
       "label": "【蓝世_1967直播歌切】到时说爱我 [43444472980]",
-      "file": "music/song_0c21c610bb134a87bad84f5f2cfd9ca0.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】到时说爱我 [43444472980].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1024,7 +984,7 @@
     {
       "id": "song_0eeca8fb76c243028d235532c745e81b",
       "label": "【蓝世_1967直播歌切】钩指起誓-晚安曲安可 [43360456388]",
-      "file": "music/song_0eeca8fb76c243028d235532c745e81b.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】钩指起誓-晚安曲安可 [43360456388].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1032,7 +992,7 @@
     {
       "id": "song_547b03b90af54140ab13a4ce69ebad6f",
       "label": "【蓝世_1967直播歌切】今生如梦（降key） [43058990710]",
-      "file": "music/song_547b03b90af54140ab13a4ce69ebad6f.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】今生如梦（降key） [43058990710].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1040,7 +1000,7 @@
     {
       "id": "song_ddfbc0234af74933b63d03f09351afa9",
       "label": "【蓝世_1967直播歌切】那颗星梦见的春日（渐湖小屋ver.） [43358031318]",
-      "file": "music/song_ddfbc0234af74933b63d03f09351afa9.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】那颗星梦见的春日（渐湖小屋ver.） [43358031318].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1048,7 +1008,7 @@
     {
       "id": "song_96f745a94b544d52a6d3e9e5ca88f881",
       "label": "【蓝世_1967直播歌切】呢绒梦 [43061870829]",
-      "file": "music/song_96f745a94b544d52a6d3e9e5ca88f881.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】呢绒梦 [43061870829].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1056,7 +1016,7 @@
     {
       "id": "song_245e01a3254644b1b731e0dcd994c2c9",
       "label": "【蓝世_1967直播歌切】若能触及群星 [43354360351]",
-      "file": "music/song_245e01a3254644b1b731e0dcd994c2c9.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】若能触及群星 [43354360351].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1064,7 +1024,7 @@
     {
       "id": "song_9c72ce3d0de84bec839f7fc015efe2ae",
       "label": "【蓝世_1967直播歌切】珊瑚海 [43443948431]",
-      "file": "music/song_9c72ce3d0de84bec839f7fc015efe2ae.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】珊瑚海 [43443948431].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1072,7 +1032,7 @@
     {
       "id": "song_02320dbf8a1146cdb8066aa0ae576949",
       "label": "【蓝世_1967直播歌切】碎花 [43182722424]",
-      "file": "music/song_02320dbf8a1146cdb8066aa0ae576949.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】碎花 [43182722424].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1080,7 +1040,7 @@
     {
       "id": "song_357998cdc457475bbf5ea78ced01541d",
       "label": "【蓝世_1967直播歌切】她的梦 [43183050389]",
-      "file": "music/song_357998cdc457475bbf5ea78ced01541d.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】她的梦 [43183050389].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1088,7 +1048,7 @@
     {
       "id": "song_4eefe18efb844c15ab150a0c8f611092",
       "label": "【蓝世_1967直播歌切】她的梦 [43360062560]",
-      "file": "music/song_4eefe18efb844c15ab150a0c8f611092.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】她的梦 [43360062560].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1096,7 +1056,7 @@
     {
       "id": "song_bafcba2efbc041f396f592eac4e336e5",
       "label": "【蓝世_1967直播歌切】唐笑+极限disco [43356783267]",
-      "file": "music/song_bafcba2efbc041f396f592eac4e336e5.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】唐笑+极限disco [43356783267].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1104,7 +1064,7 @@
     {
       "id": "song_1114ab7084fe4c4492010e63851d7f44",
       "label": "【蓝世_1967直播歌切】喜帖街 [43132913027]",
-      "file": "music/song_1114ab7084fe4c4492010e63851d7f44.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】喜帖街 [43132913027].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1112,7 +1072,7 @@
     {
       "id": "song_7e4b7a6d613542b5ab5afc19f1d53182",
       "label": "【蓝世_1967直播歌切】香水有毒 [43359145894]",
-      "file": "music/song_7e4b7a6d613542b5ab5afc19f1d53182.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】香水有毒 [43359145894].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1120,7 +1080,7 @@
     {
       "id": "song_28fd42f46b8d430da4849f815ef0d0ad",
       "label": "【蓝世_1967直播歌切】心月辞·长相望 [43496177913]",
-      "file": "music/song_28fd42f46b8d430da4849f815ef0d0ad.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】心月辞·长相望 [43496177913].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1128,15 +1088,7 @@
     {
       "id": "song_4a03880094f64b1e84f066d2dd9384f0",
       "label": "【蓝世_1967直播歌切】夜抚玛瑙 [43061611769]",
-      "file": "music/song_4a03880094f64b1e84f066d2dd9384f0.m4a",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
-      "id": "song_cce4779ddab5414c9c2a9485cb162f8c",
-      "label": "【蓝世_1967直播歌切】远航星的告别 [43354557627]",
-      "file": "music/song_cce4779ddab5414c9c2a9485cb162f8c.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】夜抚玛瑙 [43061611769].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1144,15 +1096,7 @@
     {
       "id": "song_f42ea85e8d5f47e1bdfca3268cedfec7",
       "label": "【蓝世_1967直播歌切】月半小夜曲 [43359276408]",
-      "file": "music/song_f42ea85e8d5f47e1bdfca3268cedfec7.m4a",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
-      "id": "song_0f1dd113ba734c03b36d666107f2d62f",
-      "label": "【蓝世_1967直播歌切】纸飞机 [43355212979]",
-      "file": "music/song_0f1dd113ba734c03b36d666107f2d62f.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】月半小夜曲 [43359276408].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1160,7 +1104,7 @@
     {
       "id": "song_6d27ad9542de47b8ae683e20f3075d6e",
       "label": "【蓝世_1967直播歌切】纸飞机-春野ver [43051846048]",
-      "file": "music/song_6d27ad9542de47b8ae683e20f3075d6e.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】纸飞机-春野ver [43051846048].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1168,7 +1112,7 @@
     {
       "id": "song_0ef2e2c9e34240a6bdbbbe1ede3868a3",
       "label": "【蓝世_1967直播歌切】左右盲 [43060560386]",
-      "file": "music/song_0ef2e2c9e34240a6bdbbbe1ede3868a3.m4a",
+      "file": "packs/accompaniment/media/【蓝世_1967直播歌切】左右盲 [43060560386].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1176,7 +1120,7 @@
     {
       "id": "song_5cad8bf6d6e54b6b8303d0fdbd9f8411",
       "label": "【蓝一首半】Wish You [43357899776]",
-      "file": "music/song_5cad8bf6d6e54b6b8303d0fdbd9f8411.m4a",
+      "file": "packs/accompaniment/media/Wish You(一首半).m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1184,15 +1128,7 @@
     {
       "id": "song_203279ce1146446cb9199517668ff314",
       "label": "【破绷蓝半首】三人游 [43445125715]",
-      "file": "music/song_203279ce1146446cb9199517668ff314.m4a",
-      "group": "歌曲",
-      "music": true,
-      "random": false
-    },
-    {
-      "id": "song_394f8920ff09423f9d1dd51b9d12fd2d",
-      "label": "安诗雨雨 - Innocence",
-      "file": "music/song_394f8920ff09423f9d1dd51b9d12fd2d.mp3",
+      "file": "packs/accompaniment/media/【破绷蓝半首】三人游 [43445125715].m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1200,7 +1136,7 @@
     {
       "id": "song_a3bcfccc301c4b50b87ff254be640713",
       "label": "予以明日的花束",
-      "file": "music/song_a3bcfccc301c4b50b87ff254be640713.m4a",
+      "file": "packs/accompaniment/media/予以明日的花束.m4a",
       "group": "歌曲",
       "music": true,
       "random": false
@@ -1208,7 +1144,7 @@
     {
       "id": "song_bilibili_43749212704",
       "label": "天黑黑",
-      "file": "music/song_bilibili_43749212704.m4a",
+      "file": "packs/accompaniment/media/天黑黑.m4a",
       "group": "歌曲",
       "music": true,
       "random": false,
@@ -1217,11 +1153,400 @@
     {
       "id": "song_bilibili_43749213239",
       "label": "Say So",
-      "file": "music/song_bilibili_43749213239.m4a",
+      "file": "packs/accompaniment/media/Say So.m4a",
       "group": "歌曲",
       "music": true,
       "random": false,
       "duration": 235.648
+    },
+    {
+      "id": "song_mark_a5657e03dec69feed8d25728",
+      "label": "Catch Me if You Can(10.16)",
+      "file": "packs/accompaniment/media/Catch Me if You Can(10.16).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 89.923
+    },
+    {
+      "id": "song_mark_d50cf194e70437c4684d68fa",
+      "label": "Deadline Disco(11.05)",
+      "file": "packs/accompaniment/media/Deadline Disco(11.05).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 156.581333
+    },
+    {
+      "id": "song_mark_8361cbcf619876aa7c9cb7be",
+      "label": "ditto(10.30)",
+      "file": "packs/accompaniment/media/ditto(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 189.19
+    },
+    {
+      "id": "song_mark_64ec56598ad9f68a9cbd59f7",
+      "label": "I Really Want to Stay At Your House(10.30)",
+      "file": "packs/accompaniment/media/I Really Want to Stay At Your House(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 245.189333
+    },
+    {
+      "id": "song_mark_6f36ced6911c43d0ae43968d",
+      "label": "idontwannabeyouanymore(11.01)",
+      "file": "packs/accompaniment/media/idontwannabeyouanymore(11.01).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 267.832333
+    },
+    {
+      "id": "song_mark_7fec06deff1738f5a5039e01",
+      "label": "L!!!ght(10.07)",
+      "file": "packs/accompaniment/media/L!!!ght(10.07).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 188.999637
+    },
+    {
+      "id": "song_mark_ac7376d49d7e706f23e8e45a",
+      "label": "L!!!ght(10.23)",
+      "file": "packs/accompaniment/media/L!!!ght(10.23).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 208.459333
+    },
+    {
+      "id": "song_mark_d63a0bb0af94e91b831d66af",
+      "label": "且听风吟(10.16)",
+      "file": "packs/accompaniment/media/且听风吟(10.16).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 262.559
+    },
+    {
+      "id": "song_mark_928fbfc8cbb0c13a54354926",
+      "label": "停泊的舟(10.23)",
+      "file": "packs/accompaniment/media/停泊的舟(10.23).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 136.718667
+    },
+    {
+      "id": "song_mark_6df5603d6a90460cad124d41",
+      "label": "光年之外(11.02)",
+      "file": "packs/accompaniment/media/光年之外(11.02).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 230.169563
+    },
+    {
+      "id": "song_mark_5472397c3f9cddfcfbd10e25",
+      "label": "天狼星的心脏(10.16)",
+      "file": "packs/accompaniment/media/天狼星的心脏(10.16).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 57.339
+    },
+    {
+      "id": "song_mark_5eb6f5ef3fed52efcc736b76",
+      "label": "天狼星的心脏(10.28)",
+      "file": "packs/accompaniment/media/天狼星的心脏(10.28).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 59.771667
+    },
+    {
+      "id": "song_mark_c3c399ca5f651adf4c33dff1",
+      "label": "好心分手(11.01)",
+      "file": "packs/accompaniment/media/好心分手(11.01).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 175.477333
+    },
+    {
+      "id": "voice_mark_d2752535d5d63c79fd6f8eec",
+      "label": "娅娅",
+      "file": "packs/voice/media/娅娅.wav",
+      "group": "我的语音",
+      "music": false,
+      "random": true,
+      "duration": 1.251
+    },
+    {
+      "id": "song_mark_3a1a6eeebbcfd50148408f70",
+      "label": "富士山下(10.30)",
+      "file": "packs/accompaniment/media/富士山下(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 195.836333
+    },
+    {
+      "id": "song_mark_4b51d74756c32ee08e376b19",
+      "label": "小小奇迹(10.30)",
+      "file": "packs/accompaniment/media/小小奇迹(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 281.156667
+    },
+    {
+      "id": "song_mark_56e97235a0d75e7d3c9e69ef",
+      "label": "悠忽舞于梦中(10.23)",
+      "file": "packs/accompaniment/media/悠忽舞于梦中(10.23).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 201.888333
+    },
+    {
+      "id": "song_mark_abdacf1b31e465a941e21db2",
+      "label": "星矩不息(10.30)",
+      "file": "packs/accompaniment/media/星矩不息(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 301.700333
+    },
+    {
+      "id": "song_mark_87db08e09191f3db34ca0092",
+      "label": "梦伴(10.30)",
+      "file": "packs/accompaniment/media/梦伴(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 245.723667
+    },
+    {
+      "id": "song_mark_0408db64888bd6aa15f41333",
+      "label": "电灯胆(11.01)",
+      "file": "packs/accompaniment/media/电灯胆(11.01).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 211.037
+    },
+    {
+      "id": "song_mark_94aae0797d0726f5d1df78aa",
+      "label": "白鸟梦歌(10.30)",
+      "file": "packs/accompaniment/media/白鸟梦歌(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 199.934
+    },
+    {
+      "id": "song_mark_896f9a4f91d28a4b71cd4dba",
+      "label": "碎花(11.05)",
+      "file": "packs/accompaniment/media/碎花(11.05).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 152.560333
+    },
+    {
+      "id": "voice_mark_6cb0d93b4a92b62b71f03e9d",
+      "label": "糯糯",
+      "file": "packs/voice/media/糯糯.wav",
+      "group": "我的语音",
+      "music": false,
+      "random": true,
+      "duration": 1.531
+    },
+    {
+      "id": "song_mark_59b5e55018b4e4da3f0c7e03",
+      "label": "纸飞机(11.05)",
+      "file": "packs/accompaniment/media/纸飞机(11.05).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 229.219
+    },
+    {
+      "id": "song_mark_55a0493fe7ff0e61cac90b07",
+      "label": "若能触及群星(11.05)",
+      "file": "packs/accompaniment/media/若能触及群星(11.05).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 205.84
+    },
+    {
+      "id": "voice_mark_717f413e09b698644e648bea",
+      "label": "菲比啾比",
+      "file": "packs/voice/media/菲比啾比.wav",
+      "group": "我的语音",
+      "music": false,
+      "random": true,
+      "duration": 1.245667
+    },
+    {
+      "id": "song_mark_dcb60143450755f62045676b",
+      "label": "蓝灯尽，基米明(10.16)",
+      "file": "packs/accompaniment/media/蓝灯尽，基米明(10.16).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 255.067333
+    },
+    {
+      "id": "song_mark_d8fe7b9f4461407f5df75ad0",
+      "label": "融雪铭春(10.28)",
+      "file": "packs/accompaniment/media/融雪铭春(10.28).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 305.95
+    },
+    {
+      "id": "song_mark_667ade5ec761cd65520b6d70",
+      "label": "远航星的告别(11.05)",
+      "file": "packs/accompaniment/media/远航星的告别(11.05).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 231.499333
+    },
+    {
+      "id": "song_mark_d8846f747e99a3f5e6fc0a11",
+      "label": "那颗星梦见的春日(10.16)",
+      "file": "packs/accompaniment/media/那颗星梦见的春日(10.16).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 236.924
+    },
+    {
+      "id": "song_mark_eda3b5d4c5f42c055bf1f73a",
+      "label": "酣梦于彼岸深红(10.16)",
+      "file": "packs/accompaniment/media/酣梦于彼岸深红(10.16).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 199.026333
+    },
+    {
+      "id": "song_mark_f95ab32b9355672bc6986ac4",
+      "label": "酣梦于彼岸深红(10.30)",
+      "file": "packs/accompaniment/media/酣梦于彼岸深红(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 197.849333
+    },
+    {
+      "id": "song_mark_0cc9050e88ca29351a8ce950",
+      "label": "靛青宇宙(10.30)",
+      "file": "packs/accompaniment/media/靛青宇宙(10.30).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 147.702333
+    },
+    {
+      "id": "song_mark_c232b0a5e1429d8f8930c73a",
+      "label": "飞行雪绒的练习时间(10.23)",
+      "file": "packs/accompaniment/media/飞行雪绒的练习时间(10.23).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 301.003
+    },
+    {
+      "id": "song_mark_9af58953135d59830bd9d0de",
+      "label": "Lily Grace(11.12)",
+      "file": "packs/accompaniment/media/Lily Grace(11.12).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 189.895
+    },
+    {
+      "id": "song_mark_822923cb06e985a8ae003af7",
+      "label": "停泊的舟(11.12)",
+      "file": "packs/accompaniment/media/停泊的舟(11.12).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 134.988333
+    },
+    {
+      "id": "song_mark_e0349fe4c356ef32cf1278e0",
+      "label": "小小奇迹(11.12)",
+      "file": "packs/accompaniment/media/小小奇迹(11.12).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 260.131667
+    },
+    {
+      "id": "song_mark_5db699030aecc448b64128cf",
+      "label": "特别的人(11.08)",
+      "file": "packs/accompaniment/media/特别的人(11.08).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 253.994
+    },
+    {
+      "id": "song_mark_98a3ba65ebf10866cc8c5c25",
+      "label": "纸飞机(11.08)",
+      "file": "packs/accompaniment/media/纸飞机(11.08).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 230.302333
+    },
+    {
+      "id": "song_mark_59790b25a8f5ea04180c2e4e",
+      "label": "酣梦于彼岸深红(11.12)",
+      "file": "packs/accompaniment/media/酣梦于彼岸深红(11.12).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 199.594333
+    },
+    {
+      "id": "song_mark_74fced2c75e0cf0b88127d4f",
+      "label": "愿戴荣光坠入天渊(10.16)",
+      "file": "packs/accompaniment/media/愿戴荣光坠入天渊(10.16).wav",
+      "group": "????",
+      "music": true,
+      "random": false,
+      "duration": 90.782667
+    },
+    {
+      "id": "voice_7b7ad6149f6a4fbf8b7f921582de553f",
+      "label": "我再也不敢串了（？）",
+      "file": "packs/voice/media/我再也不敢串了（？.mp3",
+      "group": "常用语音",
+      "text": "",
+      "duration": 5.88,
+      "random": true,
+      "music": false
+    },
+    {
+      "id": "voice_b974872b7d6ca009b13c7d9f",
+      "label": "二倍速版（前5秒）",
+      "file": "packs/voice/media/二倍速版（前5秒）.mp3",
+      "group": "常用语音",
+      "text": "",
+      "duration": 5.0,
+      "random": true,
+      "music": false
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "lanxiaomei-desktop-pet",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "蓝小妹桌宠：面向蓝世_1967粉丝的开源桌面互动小伙伴。",
   "productName": "蓝小妹桌宠",
   "homepage": "https://github.com/K1Ta-Ynni/lanxiaomei-desktop-pet",
@@ -28,6 +28,9 @@
     "test:library": "node scripts/smoke-library.mjs",
     "test:topmost": "node scripts/smoke-topmost.mjs",
     "package:windows": "node scripts/package-windows.mjs",
+    "prepare:local-media": "node scripts/prepare-local-media-catalogs.mjs",
+    "prepare:media-packs": "node scripts/prepare-media-packs.mjs",
+    "package:media-packs": "node scripts/package-media-packs.mjs",
     "test:package": "node scripts/smoke-package.mjs",
     "test:updates": "node --test test/updates.test.js",
     "test:updater": "node scripts/smoke-updater.mjs",

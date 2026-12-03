@@ -7,6 +7,14 @@ Thumbs.db
 __pycache__/
 *.pyc
 artifacts/
+assets/media-packs/
+assets/voices/packs/local/
+assets/voices/packs/unclassified/
+assets/voices/packs/voice/media/
+assets/voices/packs/acapella/media/
+assets/voices/packs/accompaniment/media/
+assets/voices/packs/stickers/media/
+media.local.json
 .runtime/
 .env
 .env.*

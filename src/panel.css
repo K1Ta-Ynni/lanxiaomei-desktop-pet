@@ -186,6 +186,11 @@ button:disabled { cursor: not-allowed; }
 .selected-panel h3 > span { display: inline-grid; place-items: center; min-width: 22px; border-radius: 12px; background: #dfe6d3; font-size: 11px; }
 .selected-panel > p { margin-bottom: 14px !important; font-size: 10px !important; }
 .selected-list { display: grid; gap: 7px; max-height: 440px; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; }
+.special-audio-playlists { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.special-audio-list { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 12px; border: 1px solid #d9e4dc; border-radius: 10px; background: #fffdf8; }
+.special-audio-list h4 { margin: 0; }
+.special-audio-list select { justify-self: start; }
+.special-audio-options { display: grid; gap: 5px; max-height: 190px; overflow-y: auto; scrollbar-width: thin; }
 .selected-row { display: flex; align-items: center; min-width: 0; gap: 2px; border: 1px solid #e0e3d5; border-radius: 9px; background: #fffdf8; }
 .selected-play { display: flex; align-items: center; flex: 1; gap: 9px; min-width: 0; padding: 10px 8px; border: 0; border-radius: 8px; background: transparent; color: #4f6d64; text-align: left; cursor: pointer; font-size: 11px; }
 .selected-play span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

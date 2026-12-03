@@ -41,6 +41,8 @@ v2.1.0 使用 `npm.cmd run package:windows -- --legacy-companion` 生成两个�
 
 Windows ZIP 中只提供桌宠运行所需的模型与立绘等资源。首次运行以空白语音、音乐和表情包库启动，可通过 Livehouse 导入自有素材。
 
+语音、清唱、伴奏演唱和表情包分别提供独立素材 ZIP，可从 Livehouse 对应素材页面安装。重复安装按稳定 ID 和文件内容去重。素材编辑器的「从素材库移除」只隐藏清单条目并保留原文件；重新安装原包可恢复。
+
 更新前会将旧安装目录的媒体及其响度数据迁移至用户目录。已有文件、歌单、分类和本地命名会保留。`test:package` 检查新安装的素材库，`test:update-lifecycle` 验证旧包升级和重启。
 
 运行 `npm.cmd run package:windows` 仅生成一个主体版 ZIP、对应 `.sha256` 和 `SHA256SUMS.txt`；不再默认生成旧陪伴版兼容包。运行 `npm.cmd run test:package` 和 `npm.cmd run test:update-lifecycle` 检查发行包与完整更新重启流程。将 ZIP 和校验文件放入同一 GitHub Release；附件上传完成后客户端才能检测到更新。尚未升级的旧 v2 陪伴版可以先升级到 v2.1.0，或直接手动解压当前主体版使用。

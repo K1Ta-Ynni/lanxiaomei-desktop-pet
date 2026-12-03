@@ -1,4 +1,4 @@
-import { cp, readFile, writeFile, mkdir, mkdtemp, rename, stat } from 'node:fs/promises';
+import { cp, readFile, writeFile, mkdir, mkdtemp, rename, rm, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -41,8 +41,13 @@ const app = join(output, 'resources', 'app');
 await mkdir(app, { recursive: true });
 for (const entry of ['src', 'assets', 'character', 'package.json', 'README.md', 'PLAY_GUIDE.md', 'ASSETS.md', 'LICENSE', 'INTERACTIONS.md', 'UPDATING.md', 'CHANGELOG.md']) {
   await cp(join(root, entry), join(app, entry), { recursive: true,
-    filter: path => !['voices', 'stickers', 'media-library-defaults.json']
-      .some(name => path === join(root, 'assets', name)) });
+    filter: path => {
+      const excluded = ['voices', 'stickers', 'media-packs', 'media-library-defaults.json', 'audio-review.md'];
+      return !excluded.some(name => {
+        const target = join(root, 'assets', name);
+        return path === target || path.startsWith(target + '\\');
+      });
+    } });
 }
 await cp(join(root, 'ASSETS.md'), join(output, 'ASSETS.md'));
 await cp(join(root, 'PLAY_GUIDE.md'), join(output, 'PLAY_GUIDE.md'));
@@ -97,5 +102,5 @@ try {
   }
   await writeFile(join(dist, 'SHA256SUMS.txt'), checksums.join(''), 'utf8');
 } finally {
-  await writeFile(join(app, 'edition.json'), JSON.stringify({ edition: 'basic', unified: true }, null, 2) + '\n', 'utf8');
+  await rm(build, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }

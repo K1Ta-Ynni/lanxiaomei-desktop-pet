@@ -1,4 +1,4 @@
-﻿# 素材来源与许可
+# 素材来源与许可
 
 ## 蓝小妹立绘
 
@@ -31,13 +31,13 @@
 
 v3.0.0 Windows ZIP 的语音和音乐库从空白开始。已有用户可继续使用本地录音和歌曲，新用户可在 Livehouse 自行导入。
 
-`assets/voices/manifest.json` 索引项目维护者提供的蓝姐录音，按“常用语音、入场语音、唐哭、唐笑、唱歌”分组，另有清唱及其他歌曲。来源为维护者整理的本地语音包，后续清唱与歌曲由项目维护者补充；录音许可独立于代码许可，公开分发范围以维护者取得的授权为准。原文件保存在 `artifacts/蓝姐语音包/`，导入脚本不改写源录音。
+`assets/voices/manifest.json` 与 `assets/voices/packs/*/pack.json` 索引公开素材源。媒体原文件保存在分类目录，播放时不重编码。公开分发范围以维护者取得的授权为准。私用录音位于被 Git 忽略的 `assets/voices/packs/local/`，不会进入开源素材 ZIP。
 
 `assets/voices/loudness.json` 记录 FFmpeg 测得的响度、真峰值、文件哈希及播放增益。目标为 -18 LUFS，真峰值余量为 -1.5 dBTP。为避免削波，尖峰较大的录音会限制增益，最终响度可能略低于目标；这是自动增益补偿，不等同于动态压缩。重跑 `python scripts/measure-voice-loudness.py` 可重新测量，不修改音频字节。
 
 ## 表情包
 
-`assets/stickers/lanjie-001.*` 至 `lanjie-055.*` 为维护者提供的蓝姐表情包，含 4 张 GIF。采用编号显示，不改写原图片或 GIF 动画数据。原文件保存在 `artifacts/蓝姐表情包/`，编号对应表在忽略目录的 `artifacts/sticker-import.json`；`python scripts/import-stickers.py` 可重新导入并保留已有编号。表情包及使用者导入的图片保留各自许可，代码的 MIT 许可不替代图片授权。
+`assets/voices/packs/stickers/media/lanjie-001.*` 至 `lanjie-055.*` 为维护者整理的蓝姐表情包，含 4 张 GIF。采用编号显示，不改写原图片或 GIF 动画数据。运行 `python scripts/import-stickers.py` 可从 `workspace/incoming/stickers/` 导入新图并沿用已有编号。表情包及使用者导入的图片保留各自许可，代码的 MIT 许可不替代图片授权。
 
 ## 代码与运行时
 

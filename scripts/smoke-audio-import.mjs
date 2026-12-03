@@ -21,7 +21,11 @@ function wav(amplitude) {
 }
 try {
   await mkdir(fixture); await mkdir(data);
-  for (const entry of ['src', 'assets', 'character', 'package.json']) await cp(join(root, entry), join(fixture, entry), { recursive: true });
+  const bundledAudio = join(root, 'assets', 'voices');
+  for (const entry of ['src', 'assets', 'character', 'package.json']) {
+    await cp(join(root, entry), join(fixture, entry), { recursive: true, filter: path => path !== bundledAudio });
+  }
+  await mkdir(join(fixture, 'assets/voices'), { recursive: true });
   await writeFile(join(fixture, 'assets/voices/manifest.json'), JSON.stringify({ clips: [] }));
   await writeFile(join(data, 'preferences.json'), JSON.stringify({ muted: true, idleActions: false }));
   const env = { ...process.env, PET_STARTER_DATA_DIR: data }; delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
@@ -40,14 +44,19 @@ try {
   if (!process.argv[2]) await writeFile(song, wav(0.2));
   const songBytes = await readFile(song);
   await desktop.evaluate(({ dialog }, paths) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: paths }); }, [quiet, loud]);
-  await panel.locator('[data-page=voices]').click(); await panel.locator('#import-voices').click();
+  await panel.locator('[data-page=voices]').click();
+  await panel.locator('#normalize-voices').click();
+  await panel.waitForFunction(() => document.querySelector('#voice-normalize-result').textContent.includes('当前没有可分析的音频'));
+  await panel.locator('#import-voices').click();
   await panel.waitForFunction(() => document.querySelector('#voice-result').textContent.includes('已添加 2 条语音。音量分析完成 2 条。'));
   let catalog = (await pet.evaluate(() => window.petApp.voices())).clips;
   assert.equal(catalog.length, 2); assert.ok(catalog.every(clip => clip.normalized && clip.duration > 1.9 && !clip.music));
   assert.ok(Math.abs(catalog[0].gainDb - catalog[1].gainDb - 12.04) < 0.1);
   const before = await readFile(quiet); assert.deepEqual(before, wav(0.1));
   await panel.locator('#normalize-voices').click();
-  await panel.waitForFunction(() => document.querySelector('#voice-result').textContent.includes('复用 2 条'));
+  await panel.waitForFunction(() => document.querySelector('#voice-normalize-result').textContent.includes('复用 2 条'));
+  assert.ok(await panel.locator('#voice-normalize-result').isVisible());
+  assert.equal(await panel.locator('.settings-form').evaluate(el => el.scrollTop), 0, 'analysis status does not scroll the voice page');
   await panel.locator('[data-voice]').first().click();
   await panel.waitForFunction(() => document.querySelector('#voice-result').textContent.startsWith('正在播放'));
   await pet.evaluate(() => window.petApp.stopVoice());
@@ -71,6 +80,9 @@ try {
   await panel.locator('[data-page=preferences]').click(); await panel.locator('#normalizeAudio').uncheck();
   await panel.locator('#preferences-form').evaluate(form => form.requestSubmit());
   await pet.waitForFunction(async () => (await window.petApp.preferences()).normalizeAudio === false);
+  await panel.locator('[data-page=music]').click();
+  await panel.locator('#normalize-music').click();
+  await panel.waitForFunction(() => document.querySelector('#music-normalize-result').textContent.includes('播放时启用音量均衡'));
   await desktop.close(); ({ pet, panel } = await launch());
   assert.equal((await pet.evaluate(() => window.petApp.preferences())).normalizeAudio, false);
   assert.ok((await pet.evaluate(() => window.petApp.voices())).clips.every(clip => clip.normalized));

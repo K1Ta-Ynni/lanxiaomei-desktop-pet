@@ -53,12 +53,19 @@
 <div class="settings-panel" data-panel="voices" hidden>
 <section class="card">
 <div class="section-title"><h2>语音收藏</h2><span class="badge">点按互动 · 一次一条</span></div>
-<div class="button-row wrap"><button id="import-voices" class="primary-button" type="button">添加语音</button><button id="normalize-voices" class="secondary-button" type="button">均衡现有语音</button></div>
+<div class="button-row wrap"><button id="import-voices" class="primary-button" type="button">添加语音</button><button id="install-voice-pack" class="secondary-button" type="button">安装语音包 ZIP</button><button id="normalize-voices" class="secondary-button" type="button">均衡现有语音</button></div>
+<div id="voice-normalize-result" class="result" role="status"></div>
 <p>支持多选 MP3、WAV、OGG、M4A，每条不超过 30 MiB。添加后自动分析音量，再点击录音试听；可在“编辑”中修改名称和分类。均衡不改写原文件。</p>
 <div class="button-row wrap"><label for="voice-playlist-mode">播放模式</label><select id="voice-playlist-mode"><option value="random">随机播放</option><option value="sequence">顺序循环</option><option value="repeat">单曲循环</option></select><button id="voice-playlist-next" class="secondary-button" type="button">播放下一条</button></div>
 <div class="button-row wrap"><button id="voice-playlist-default" class="secondary-button" type="button">全选非歌曲</button><button id="voice-playlist-all" class="secondary-button" type="button">全选（含歌曲）</button><button id="voice-playlist-clear" class="secondary-button" type="button">清空列表</button></div>
 <p>勾选录音加入互动列表，修改立即保存。顺序按列表编号循环；单曲循环重复列表第一条。每次互动只播一条，不会自动连续播放。直接点击录音可单独试听。</p>
 <div id="voice-playlist-status" class="result" role="status" aria-live="polite"></div>
+<section class="library">
+<h3>特殊音效</h3>
+<p>为入场、退场和拖动事件分别勾选音效并设置播放顺序。这里的“入场音效”仅是自定义音效，和启动时的入场语音问候独立。</p>
+<div id="special-audio-playlists" class="special-audio-playlists"></div>
+<div id="special-audio-result" class="result" role="status"></div>
+</section>
 <div class="button-row"><button id="voice-create-group" class="secondary-button" type="button">新建语音分类</button><small>名称和分类可本地编辑，播放列表保持不变。</small></div>
 <div id="voice-batch-toolbar" class="batch-toolbar"><button data-batch-toggle type="button" class="secondary-button" aria-pressed="false">批量编辑</button><div data-batch-controls hidden><strong data-batch-count></strong><p>仅选择要整理的素材，不改变播放列表。</p><div class="button-row wrap"><button data-batch-all type="button">全选素材</button><button data-batch-invert type="button">反选</button><button data-batch-clear type="button">取消选择</button><button data-batch-action="moveItems" type="button">移动分类</button><button data-batch-action="renameItems" type="button">编号改名</button><button data-batch-action="resetItems" type="button">恢复默认</button></div></div></div>
 <div class="media-columns">
@@ -89,7 +96,7 @@
 <aside class="selected-panel"><h3>我的表情列表 <span id="sticker-selected-count">0</span></h3><p>从素材库勾选，在这里预览或移除。</p><div id="sticker-selected" class="selected-list selected-stickers"></div></aside>
 </div>
 <button id="random-sticker" class="secondary-button" type="button">发送列表下一张</button>
-<div class="button-row wrap"><button id="import-stickers" class="primary-button" type="button">添加表情包</button><button id="sticker-folder" class="secondary-button" type="button">打开表情包目录</button><button id="refresh-stickers" class="secondary-button" type="button">刷新</button><button id="hide-sticker" class="secondary-button" type="button">收起桌面表情</button></div>
+<div class="button-row wrap"><button id="import-stickers" class="primary-button" type="button">添加表情包</button><button id="install-sticker-pack" class="secondary-button" type="button">安装表情包 ZIP</button><button id="sticker-folder" class="secondary-button" type="button">打开表情包目录</button><button id="refresh-stickers" class="secondary-button" type="button">刷新</button><button id="hide-sticker" class="secondary-button" type="button">收起桌面表情</button></div>
 <div id="sticker-result" class="result" role="status" aria-live="polite"></div>
 </section>
 </div>
@@ -107,6 +114,8 @@
 <div class="section-title"><h2>歌曲列表</h2><div class="button-row"><button id="import-music" class="primary-button" type="button">添加歌曲</button><button id="music-refresh" class="secondary-button" type="button">刷新</button></div></div>
 <p>支持 MP3、WAV、OGG、M4A，每首不超过 500 MiB。添加后自动分析音量，不加入默认点按语音。已添加的清唱也可点下方按钮补做均衡；超过 64 MiB 的文件保留原音量，避免分析占用过多内存。</p>
 <button id="normalize-music" class="secondary-button" type="button">均衡现有歌曲</button>
+<div id="music-normalize-result" class="result" role="status"></div>
+<div class="button-row wrap"><button id="install-acapella-pack" class="secondary-button" type="button">安装清唱包 ZIP</button><button id="install-accompaniment-pack" class="secondary-button" type="button">安装伴奏歌包 ZIP</button></div>
 <div class="button-row"><button id="music-playlist-default" class="secondary-button" type="button">全选歌曲</button><button id="music-playlist-clear" class="secondary-button" type="button">清空选曲</button></div>
 <div id="music-playlist-status" class="result" role="status"></div>
 <div class="button-row"><button id="music-create-group" class="secondary-button" type="button">新建歌曲分类</button></div>
@@ -191,7 +200,7 @@
 <div id="library-edit-name-field"><label id="library-edit-name-label" for="library-edit-name">名称</label><input id="library-edit-name" required maxlength="60" autocomplete="off" /></div>
 <div id="library-edit-category-field"><label for="library-edit-category">所属分类</label><select id="library-edit-category"></select></div>
 <p id="library-edit-note"></p><div id="library-edit-error" class="result error" role="alert"></div>
-<div class="button-row wrap"><button id="library-edit-save" class="primary-button" type="submit">保存</button><button id="library-edit-reset" class="secondary-button" type="button">恢复素材默认名称和分类</button><button id="library-edit-cancel" class="quiet-button" type="button">取消</button></div>
+<div class="button-row wrap"><button id="library-edit-save" class="primary-button" type="submit">保存</button><button id="library-edit-reset" class="secondary-button" type="button">恢复素材默认名称和分类</button><button id="library-edit-remove" class="secondary-button" type="button" hidden>从素材库移除（保留文件）</button><button id="library-edit-cancel" class="quiet-button" type="button">取消</button></div>
 </form></dialog>
 <script type="module" src="./settings.js"></script>
 <script type="module" src="./update-ui.js"></script>

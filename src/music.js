@@ -4,7 +4,7 @@ export const MAX_VOICE_BYTES = 30 * 1024 * 1024;
 export const MAX_SONG_BYTES = 500 * 1024 * 1024;
 
 export function isSong(clip) {
-  return clip.music === true || ['唱歌', '歌曲', '音乐', 'song', 'songs', 'music'].includes(clip.group?.trim().toLowerCase());
+  return clip.music === true || ['唱歌', '歌曲', '音乐', '清唱', '伴奏唱歌', 'song', 'songs', 'music'].includes(clip.group?.trim().toLowerCase());
 }
 
 // Transport history is separate from the click-interaction playlist cursor.

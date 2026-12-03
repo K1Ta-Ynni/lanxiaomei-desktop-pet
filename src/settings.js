@@ -67,6 +67,12 @@ function categoryPlaylistTools(kind, category, items) {
   return tools;
 }
 function renderPlaylist(kind) {
+  const form = document.querySelector('.settings-form');
+  const formScroll = form.scrollTop;
+  const box = document.querySelector('#' + kind + '-selected');
+  const boxScroll = box.scrollTop;
+  const focused = document.activeElement;
+  const focusedId = focused?.dataset?.[kind + 'Remove'];
   const current = playlistState[kind];
   const catalog = playlistCatalog(kind);
   const selected = playlistItems(catalog, current, playlistDefault(kind));
@@ -77,7 +83,6 @@ function renderPlaylist(kind) {
     checkbox.nextSibling.textContent = index < 0 ? (kind === 'expression' ? '加入常驻列表' : '加入互动列表') : '列表第 ' + (index + 1) + ' 项';
   }
   show(document.querySelector('#' + kind + '-playlist-status'), `已选 ${selected.length} / ${catalog.length} 项${selected.length ? '' : kind === 'expression' ? '，使用原始表情' : '，互动时跳过此列表'}。`);
-  const box = document.querySelector('#' + kind + '-selected');
   document.querySelector('#' + kind + '-selected-count').textContent = selected.length;
   box.replaceChildren();
   if (!selected.length) {
@@ -123,6 +128,13 @@ function renderPlaylist(kind) {
     box.append(row);
   }
   searches[kind].refresh();
+  form.scrollTop = formScroll;
+  box.scrollTop = boxScroll;
+  if (focusedId && !selected.some(item => item.id === focusedId)) {
+    const next = box.querySelector('[data-' + kind + '-remove]') || box;
+    if (!next.matches('button, input, select, textarea, a[href]')) next.tabIndex = -1;
+    next.focus({ preventScroll: true });
+  }
 }
 function updatePlaylist(kind, change) {
   playlistSaving = playlistSaving.catch(() => {}).then(async () => {
@@ -204,6 +216,7 @@ async function refreshVoices() {
   try {
     const catalog = await window.petApp.voices();
     clips = catalog.clips;
+    renderSpecialAudio(catalog.clips);
     playlistState.voice = (await window.petApp.preferences()).voicePlaylist;
     playlistState.music = (await window.petApp.preferences()).musicPlaylist;
     const voices = clips.filter(clip => !isSong(clip));
@@ -255,6 +268,83 @@ async function refreshVoices() {
     show(voiceResult, catalog.warnings.join(' '), catalog.warnings.length > 0);
   } catch (error) { show(voiceResult, error.message, true); }
   finally { loadingVoices = false; }
+}
+
+const specialAudioNames = { entrance: '入场音效', exit: '退场音效', drag: '拖动音效' };
+let specialAudioValue = { entrance: DEFAULT_PLAYLIST, exit: DEFAULT_PLAYLIST, drag: DEFAULT_PLAYLIST };
+let specialAudioSaving = Promise.resolve();
+let specialAudioUpdatesPending = 0;
+async function saveSpecialAudio(name, playlist) {
+  specialAudioValue = { ...specialAudioValue, [name]: playlist };
+  specialAudioUpdatesPending += 1;
+  specialAudioSaving = specialAudioSaving.catch(() => {}).then(async () => {
+    const saved = await window.petApp.savePreferences({ specialAudioPlaylists: { [name]: playlist } });
+    if (JSON.stringify(specialAudioValue[name]) === JSON.stringify(playlist)) {
+      specialAudioValue = { ...specialAudioValue, [name]: saved.specialAudioPlaylists[name] };
+    }
+    show(document.querySelector('#special-audio-result'), '特殊音效播放列表已保存。');
+  }).catch(error => show(document.querySelector('#special-audio-result'), error.message, true))
+    .finally(() => { specialAudioUpdatesPending -= 1; });
+  return specialAudioSaving;
+}
+function renderSpecialAudio(catalog) {
+  const container = document.querySelector('#special-audio-playlists');
+  const form = document.querySelector('.settings-form');
+  const formScroll = form.scrollTop;
+  const active = document.activeElement;
+  const activeName = active?.dataset?.specialAudioEvent;
+  const activeId = active?.dataset?.specialAudioId;
+  const choices = catalog.filter(item => !isSong(item));
+  const scrollTop = container.scrollTop;
+  const optionScroll = new Map([...container.querySelectorAll('.special-audio-options')]
+    .map((list, index) => [Object.keys(specialAudioNames)[index], list.scrollTop]));
+  container.replaceChildren();
+  for (const [name, label] of Object.entries(specialAudioNames)) {
+    const section = document.createElement('section');
+    section.className = 'special-audio-list';
+    const heading = document.createElement('h4'); heading.textContent = label;
+    const mode = document.createElement('select');
+    mode.setAttribute('aria-label', label + '播放模式');
+    for (const [value, text] of [['random', '随机播放'], ['sequence', '顺序循环'], ['repeat', '单项循环']]) mode.add(new Option(text, value));
+    mode.value = specialAudioValue[name]?.mode || 'random';
+    mode.addEventListener('change', () => saveSpecialAudio(name, { ...specialAudioValue[name], mode: mode.value }));
+    section.append(heading, mode);
+    const list = document.createElement('div'); list.className = 'special-audio-options';
+    for (const clip of choices) {
+      const labelNode = document.createElement('label'); labelNode.className = 'check';
+      const checkbox = document.createElement('input'); checkbox.type = 'checkbox';
+      checkbox.dataset.specialAudioEvent = name;
+      checkbox.dataset.specialAudioId = clip.id;
+      checkbox.checked = playlistItems(choices, specialAudioValue[name] || DEFAULT_PLAYLIST).some(item => item.id === clip.id);
+      checkbox.addEventListener('change', () => {
+        const ids = new Set(specialAudioValue[name]?.ids || []);
+        if (checkbox.checked) ids.add(clip.id); else ids.delete(clip.id);
+        saveSpecialAudio(name, { ...(specialAudioValue[name] || DEFAULT_PLAYLIST), ids: [...ids] });
+      });
+      const text = document.createElement('span'); text.textContent = clip.label;
+      labelNode.append(checkbox, text); list.append(labelNode);
+    }
+    section.append(list); container.append(section);
+    list.scrollTop = optionScroll.get(name) || 0;
+  }
+  container.scrollTop = scrollTop;
+  form.scrollTop = formScroll;
+  if (activeName && activeId) container.querySelector(`[data-special-audio-event="${activeName}"][data-special-audio-id="${activeId}"]`)?.focus({ preventScroll: true });
+}
+async function installMediaPack(category) {
+  const target = category === 'stickers' ? stickerResult :
+    category === 'voice' ? voiceResult : document.querySelector('#music-result');
+  try {
+    const result = await window.petApp.importMediaPack(category);
+    if (category === 'stickers') await refreshStickers();
+    else await refreshVoices();
+    show(target, `已添加 ${result.imported} 项，更新分类 ${result.updated || 0} 项，跳过重复项 ${result.duplicates} 项。` +
+      (result.warnings || []).join(' '), Boolean(result.warnings?.length));
+  } catch (error) { show(target, error.message, true); }
+}
+for (const [button, category] of [['install-voice-pack', 'voice'], ['install-acapella-pack', 'acapella'],
+  ['install-accompaniment-pack', 'accompaniment'], ['install-sticker-pack', 'stickers']]) {
+  document.querySelector('#' + button).addEventListener('click', () => { void installMediaPack(category); });
 }
 function renderSongLibrary(categories) {
   const list = document.querySelector('#music-list');
@@ -310,9 +400,7 @@ document.querySelector('#music-refresh').addEventListener('click', () => { void 
 function audioSummary(value) {
   return `音量分析完成 ${value.analyzed || 0} 条。` + (value.reused ? `复用 ${value.reused} 条已有记录。` : '') + (value.warnings || []).join(' ');
 }
-let audioBusy = false;
 function audioButtons(busy) {
-  audioBusy = busy;
   for (const id of ['import-voices', 'import-music', 'normalize-voices', 'normalize-music']) document.getElementById(id).disabled = busy;
 }
 for (const [kind, id] of [['voice', 'import-voices'], ['music', 'import-music']]) {
@@ -329,19 +417,24 @@ for (const [kind, id] of [['voice', 'import-voices'], ['music', 'import-music']]
 }
 for (const [kind, id] of [['voice', 'normalize-voices'], ['music', 'normalize-music']]) {
   document.getElementById(id).addEventListener('click', async () => {
-    const target = kind === 'voice' ? voiceResult : document.querySelector('#music-result');
+    const target = document.getElementById(kind + '-normalize-result');
     audioButtons(true);
-    show(target, '正在分析音量，不会播放音频，请稍候…');
+    show(target, '正在分析音量，请稍候…');
     try {
       const value = await window.petApp.normalizeAudio(kind);
-      await refreshVoices();
-      show(target, audioSummary(value) + '下次播放生效。', value.warnings.length > 0);
+      const suffix = value.enabled ? '下次播放时应用均衡。' : '开启偏好设置里的「播放时启用音量均衡」后生效。';
+      const summary = value.total ? audioSummary(value) : '当前没有可分析的音频。' + value.warnings.join(' ');
+      show(target, summary + (value.analyzed || value.reused ? suffix : ''), value.warnings.length > 0);
     } catch (error) { show(target, error.message, true); }
     finally { audioButtons(false); }
   });
 }
 window.petApp.onAudioProgress(value => {
   if (value.done) return;
+  if (value.normalizing) {
+    show(document.getElementById(value.kind + '-normalize-result'), `正在分析音量 ${value.current}/${value.total} · ${value.label}`);
+    return;
+  }
   const target = value.kind === 'voice' ? voiceResult : document.querySelector('#music-result');
   show(target, `正在分析音量 ${value.current}/${value.total}：${value.label}（不播放声音）`);
 });
@@ -495,6 +588,7 @@ async function load() {
   applyDesktopState(await window.petApp.desktopState());
   const info = await window.petApp.info();
   characterInfo = info;
+  specialAudioValue = info.preferences.specialAudioPlaylists || specialAudioValue;
   syncAppearanceControls(info.preferences);
   document.querySelector('.identity img').src = '../' + info.avatar;
   document.querySelector('#art-credit').textContent = info.artCredit || '';
@@ -611,6 +705,7 @@ window.petApp.onVoiceStatus(value => {
   show(voiceResult, labels[value.state] + value.label, value.state === 'error');
 });
 window.petApp.onPreferences(({ preferences }) => {
+  if (!specialAudioUpdatesPending) specialAudioValue = preferences.specialAudioPlaylists || specialAudioValue;
   if (characterInfo && preferences.appearance !== activeAppearance) {
     syncAppearanceControls(preferences);
     playlistState.expression = preferences.expressionPlaylist;
@@ -620,8 +715,11 @@ window.petApp.onPreferences(({ preferences }) => {
   labels();
   renderMusicVolume(preferences);
   for (const kind of ['voice', 'sticker', 'music', 'expression']) {
-    playlistState[kind] = preferences[kind + 'Playlist'];
-    renderPlaylist(kind);
+    const next = preferences[kind + 'Playlist'];
+    if (JSON.stringify(next) !== JSON.stringify(playlistState[kind])) {
+      playlistState[kind] = next;
+      renderPlaylist(kind);
+    }
   }
 });
 void load().catch(error => show(result, error.message, true));

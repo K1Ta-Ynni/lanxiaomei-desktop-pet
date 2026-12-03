@@ -1,9 +1,10 @@
 export const DEFAULT_PLAYLIST = Object.freeze({ mode: 'random', ids: null });
+export const MAX_AUDIO_ITEMS = 1000;
 
 export function validatePlaylist(value = DEFAULT_PLAYLIST) {
   if (!value || typeof value !== 'object' || Array.isArray(value) ||
       !['random', 'sequence', 'repeat'].includes(value.mode) ||
-      (value.ids !== null && (!Array.isArray(value.ids) || value.ids.length > 200 ||
+      (value.ids !== null && (!Array.isArray(value.ids) || value.ids.length > MAX_AUDIO_ITEMS ||
         value.ids.some(id => typeof id !== 'string' || !id.length || id.length > 255)))) {
     throw new Error('播放列表设置无效。');
   }
@@ -11,7 +12,7 @@ export function validatePlaylist(value = DEFAULT_PLAYLIST) {
 }
 
 export function defaultVoiceSelection(clip) {
-  return clip.random !== false && clip.music !== true && !['唱歌', '歌曲', '音乐', 'song', 'songs', 'music'].includes(clip.group?.trim().toLowerCase());
+  return clip.random !== false && clip.music !== true && !['唱歌', '歌曲', '音乐', '清唱', '伴奏唱歌', 'song', 'songs', 'music'].includes(clip.group?.trim().toLowerCase());
 }
 
 export function playlistItems(items, playlist = DEFAULT_PLAYLIST, defaultSelected = () => true) {

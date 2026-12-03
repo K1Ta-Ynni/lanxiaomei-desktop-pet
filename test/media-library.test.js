@@ -91,3 +91,26 @@ test('bulk editing is atomic and confined to its category namespace', async () =
     assert.deepEqual(raw, snapshot);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test('removing a media item hides it and retains its persisted ID tombstone', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'pet-library-remove-'));
+  try {
+    const path = join(directory, 'media-library.json');
+    const library = new MediaLibrary(path);
+    const audio = [{ id: 'voice-kept', label: '短音效', group: '我的语音' }];
+    const stickers = [{ id: 'sticker-kept.png', label: '表情 1' }];
+    const catalog = async kind => kind === 'sticker' ? stickers : audio;
+    await library.edit({ kind: 'voice', action: 'removeItem', id: 'voice-kept' }, catalog);
+    await library.edit({ kind: 'sticker', action: 'removeItem', id: 'sticker-kept.png' }, catalog);
+    assert.deepEqual(library.visible('voice', audio), []);
+    assert.deepEqual(library.visible('sticker', stickers), []);
+    assert.equal(library.decorate('voice', audio)[0].label, '短音效');
+    const restarted = new MediaLibrary(path);
+    await restarted.load();
+    assert.deepEqual(restarted.visible('voice', audio), []);
+    assert.deepEqual(restarted.visible('sticker', stickers), []);
+    assert.equal((await readFile(path, 'utf8')).includes('voice-kept'), true);
+    await restarted.restore('voice', ['voice-kept']);
+    assert.deepEqual(restarted.visible('voice', audio), audio);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});

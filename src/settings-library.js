@@ -11,7 +11,10 @@ export function libraryEditor({ kind, groups, refresh, show }) {
   const error = document.querySelector('#library-edit-error');
   const submit = document.querySelector('#library-edit-save');
   const reset = document.querySelector('#library-edit-reset');
+  const remove = document.querySelector('#library-edit-remove');
   function open(action, item) {
+    const settingsForm = document.querySelector('.settings-form');
+    const settingsScrollTop = settingsForm.scrollTop;
     form.reset();
     error.textContent = '';
     const batch = Array.isArray(item);
@@ -33,17 +36,20 @@ export function libraryEditor({ kind, groups, refresh, show }) {
       : '仅修改本机显示名称和分类，歌曲、入场语音等播放用途保持不变。';
     submit.textContent = action === 'deleteGroup' ? '删除分类' : '保存';
     reset.hidden = action !== 'editItem';
+    remove.hidden = action !== 'editItem';
     let busy = false;
     async function save(command) {
       if (busy) return;
-      busy = true; submit.disabled = reset.disabled = true;
+      busy = true; submit.disabled = reset.disabled = remove.disabled = true;
       try {
         await window.petApp.editMedia({ kind, ...command });
         dialog.close();
         await refresh();
-        show('本地编辑已保存。');
+        settingsForm.scrollTop = settingsScrollTop;
+        requestAnimationFrame(() => { settingsForm.scrollTop = settingsScrollTop; });
+        show(command.action === 'removeItem' ? '已从素材库移除，原文件保留。' : '本地编辑已保存。');
       } catch (failure) { error.textContent = failure.message; }
-      finally { busy = false; submit.disabled = reset.disabled = false; }
+      finally { busy = false; submit.disabled = reset.disabled = remove.disabled = false; }
     }
     form.onsubmit = event => {
       event.preventDefault();
@@ -52,6 +58,10 @@ export function libraryEditor({ kind, groups, refresh, show }) {
         : action === 'createGroup' ? { action, name: label.value } : { action, name: item, newName: label.value });
     };
     reset.onclick = () => { void save({ action: 'resetItem', id: item.id }); };
+    remove.onclick = () => {
+      if (!window.confirm('仅从素材库移除，不会删除音频或图片文件。继续吗？')) return;
+      void save({ action: 'removeItem', id: item.id });
+    };
     dialog.showModal();
     if (!label.disabled) { label.focus(); label.select(); }
     else if (!categoryField.hidden) category.focus();

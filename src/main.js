@@ -1,5 +1,5 @@
 import { app, BrowserWindow, ipcMain, screen, safeStorage, Menu, Tray, shell, dialog, net, globalShortcut } from 'electron';
-import { readFile, writeFile, mkdir, rename, copyFile, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename, stat } from 'node:fs/promises';
 import { join, resolve, relative, isAbsolute, basename, extname, dirname } from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,16 +8,17 @@ import { chatCompletionsUrl, DEFAULT_SETTINGS, validateSettings, isDeepSeekEndpo
 import { FEATURES, ACTIONS, INTERACTIONS, DEFAULT_PREFERENCES, validatePreferences, loadVoices, loadStickers } from './companion.js';
 import { DESKTOP_APPEARANCE_LABELS } from './appearance.js';
 import { UpdateManager, RELEASES_URL, prepareInstallJob } from './updates.js';
-import { prepareMedia } from './media.js';
+import { prepareMedia, storeMediaFile } from './media.js';
 import { MediaLibrary } from './media-library.js';
 import { AudioNormalizer } from './audio-normalizer.js';
 import { bottomRightPosition, petWindowSize } from './geometry.js';
 import { PetPlacement } from './pet-placement.js';
-import { PlaylistPlayer, playlistItems, defaultVoiceSelection } from './playlist.js';
+import { PlaylistPlayer, playlistItems, defaultVoiceSelection, MAX_AUDIO_ITEMS } from './playlist.js';
 import { MusicQueue, MAX_SONG_BYTES, MAX_VOICE_BYTES, isSong } from './music.js';
 import { CHAT_TOOLS, hasExplicitMediaIntent, findMedia, matchSticker, musicControlAction } from './chat-tools.js';
 import { chatSystemPrompt, rememberExplicit, validateMemories } from './chat-memory.js';
 import { SpeechInput } from './speech.js';
+import { MediaPackImporter } from './media-packs.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const petPage = pathToFileURL(join(root, 'src', 'pet.html')).href;
@@ -49,8 +50,16 @@ const memoryPath = join(userData, 'conversation.json');
 const profileMemoryPath = join(userData, 'assistant-memory.json');
 const preferencesPath = join(userData, 'preferences.json');
 let voicesDirectory = join(root, 'assets', 'voices');
+let manifestPath = join(root, 'assets', 'voices', 'manifest.json');
 let stickersDirectory = join(root, 'assets', 'stickers');
+let localStickersDirectory;
+let loudnessDirectory = join(root, 'assets', 'voices');
+let mediaPool;
 const updatesDirectory = join(userData, 'updates');
+const mediaPackImporter = new MediaPackImporter({ userData, extractor: join(root, 'src', 'extract-media-pack.ps1'),
+  copyMedia: (source, destination) => storeMediaFile(source, destination, mediaPool) });
+let exitSoundRequest;
+let exitSoundTimer;
 const updates = new UpdateManager({ version: app.getVersion(), edition: buildEdition, directory: updatesDirectory,
   fetcher: (url, options) => net.fetch(url, options),
   onChange: state => settingsWindow?.webContents.send('updates:state', { ...state, canInstall: app.isPackaged && process.platform === 'win32' && process.arch === 'x64' }),
@@ -108,6 +117,7 @@ let saving = Promise.resolve();
 let sleeping = false;
 const voicePlayer = new PlaylistPlayer();
 const stickerPlayer = new PlaylistPlayer();
+const specialAudioPlayers = Object.fromEntries(['entrance', 'exit', 'drag'].map(name => [name, new PlaylistPlayer()]));
 const musicQueue = new MusicQueue();
 let musicToken = 0;
 let musicState = { state: 'idle', id: null, label: '', position: 0, duration: 0 };
@@ -241,6 +251,28 @@ function playVoice(id) {
   return { queued: true, label: clip.label };
 }
 
+function playSpecialAudio(eventName) {
+  if (exitSoundRequest) return false;
+  if (eventName !== 'exit' && (petHidden || sleeping || (eventName === 'drag' && gameMode))) return false;
+  if (!petWindow || petWindow.isDestroyed()) return false;
+  const choices = voiceCatalog.clips.filter(item => !isSong(item));
+  const playlist = preferences.specialAudioPlaylists[eventName];
+  const clip = specialAudioPlayers[eventName].next(choices, playlist) ||
+    (playlist?.ids?.length ? null : voiceCatalog.clips.find(item => item.id === preferences.specialAudio[eventName] && !isSong(item)));
+  if (!clip) return false;
+  const requestId = eventName === 'exit' ? randomUUID() : undefined;
+  if (requestId) exitSoundRequest = requestId;
+  petWindow.webContents.send('pet:special-audio', { eventName, requestId, clip });
+  return clip;
+}
+
+function quitWithSound() {
+  if (exitSoundRequest || quitting) return;
+  const clip = !preferences.muted && preferences.volume && playSpecialAudio('exit');
+  if (!clip) { app.quit(); return; }
+  exitSoundTimer = setTimeout(() => app.quit(), (clip.duration || 30) * 1000 + 2000);
+}
+
 function makeMenu() {
   return Menu.buildFromTemplate([
     { label: currentName(), enabled: false },
@@ -278,7 +310,7 @@ function makeMenu() {
     { label: '回到主屏幕', click: () => { restorePet(); resetPosition(); } },
     { label: '检查更新…', click: () => { openSettings(); settingsWindow?.webContents.once('did-finish-load', () => settingsWindow?.webContents.send('updates:focus')); settingsWindow?.webContents.send('updates:focus'); } },
     { type: 'separator' },
-    { label: '退出桌宠', click: () => app.quit() },
+    { label: '退出桌宠', click: quitWithSound },
   ]);
 }
 
@@ -483,10 +515,21 @@ function savePreferences(input) {
   preferencesSaving = preferencesSaving.catch(() => {}).then(async () => {
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('互动设置格式不正确。');
     const merged = { ...preferences, ...input };
+    if (input.specialAudio && typeof input.specialAudio === 'object' && !Array.isArray(input.specialAudio)) {
+      merged.specialAudio = { ...preferences.specialAudio, ...input.specialAudio };
+    }
+    if (input.specialAudioPlaylists && typeof input.specialAudioPlaylists === 'object' && !Array.isArray(input.specialAudioPlaylists)) {
+      merged.specialAudioPlaylists = { ...preferences.specialAudioPlaylists, ...input.specialAudioPlaylists };
+      merged.specialAudio = { ...preferences.specialAudio, ...Object.fromEntries(Object.keys(input.specialAudioPlaylists).map(name => [name, null])) };
+    }
     // Keep existing external callers that set portraitMode compatible.
     if (Object.hasOwn(input, 'portraitMode') && !Object.hasOwn(input, 'expressionPlaylist')) merged.expressionPlaylist = input.portraitMode === 'auto'
       ? { mode: 'random', ids: null } : { mode: 'repeat', ids: [input.portraitMode] };
     const updated = validatePreferences(merged);
+    if (Object.values(updated.specialAudioPlaylists).some(playlist => playlist.ids.some(id =>
+      !voiceCatalog.clips.some(clip => clip.id === id && !isSong(clip))))) {
+      throw new Error('请从语音收藏选择音效。');
+    }
     if (!['auto', 'normal'].includes(updated.portraitMode) && !Object.hasOwn(character.expressions || {}, updated.portraitMode)) throw new Error('没有这个常驻表情。');
     if (updated.expressionPlaylist.ids?.some(id => id !== 'normal' && !Object.hasOwn(character.expressions || {}, id))) throw new Error('表情列表中存在未配置的表情。');
     await writeJson(preferencesPath, updated);
@@ -585,17 +628,28 @@ ipcMain.handle('companion:stickers', () => readStickerCatalog());
 ipcMain.handle('media:edit', async (event, command) => {
   if (event.sender !== settingsWindow?.webContents) throw new Error('请在设置面板编辑素材。');
   const result = await mediaLibrary.edit(command, async kind => kind === 'sticker'
-    ? (await loadStickers(stickersDirectory)).stickers
-    : (await loadVoices(voicesDirectory)).clips.filter(clip => isSong(clip) === (kind === 'music')));
+    ? mediaLibrary.visible(kind, (await loadStickers(stickersDirectory, localStickersDirectory)).stickers)
+    : mediaLibrary.visible(kind, (await loadVoices(voicesDirectory, { manifestPath })).clips.filter(clip => isSong(clip) === (kind === 'music'))));
   voiceCatalog = await readVoiceCatalog();
+  if (command.action === 'removeItem' && command.kind === 'music' && musicState.id === command.id) stopMusic();
+  if (command.action === 'removeItem' && command.kind === 'voice') {
+    const updated = Object.fromEntries(Object.entries(preferences.specialAudioPlaylists).map(([name, playlist]) => [
+      name, playlist.ids.includes(command.id) ? { ...playlist, ids: playlist.ids.filter(id => id !== command.id) } : playlist,
+    ]));
+    const legacy = Object.fromEntries(Object.entries(preferences.specialAudio).map(([name, id]) => [name, id === command.id ? null : id]));
+    if (JSON.stringify(updated) !== JSON.stringify(preferences.specialAudioPlaylists) || JSON.stringify(legacy) !== JSON.stringify(preferences.specialAudio)) {
+      await savePreferences({ specialAudioPlaylists: updated, specialAudio: legacy });
+    }
+  }
   const current = voiceCatalog.clips.find(clip => clip.id === musicState.id);
   if (current) { musicState.label = current.label; broadcastMusic(); }
   tray?.setContextMenu(makeMenu());
   return result;
 });
 ipcMain.handle('companion:sticker-folder', async () => {
-  await mkdir(stickersDirectory, { recursive: true });
-  const error = await shell.openPath(stickersDirectory);
+  const directory = localStickersDirectory || stickersDirectory;
+  await mkdir(directory, { recursive: true });
+  const error = await shell.openPath(directory);
   if (error) throw new Error('无法打开表情包目录。');
 });
 ipcMain.handle('companion:sticker-import', async event => {
@@ -605,20 +659,34 @@ ipcMain.handle('companion:sticker-import', async event => {
     filters: [{ name: '表情包图片', extensions: ['png', 'jpg', 'jpeg', 'gif', 'webp'] }],
   });
   if (selected.canceled) return { imported: 0, warnings: [] };
-  await mkdir(stickersDirectory, { recursive: true });
+  const directory = localStickersDirectory || stickersDirectory;
+  await mkdir(directory, { recursive: true });
   let imported = 0;
   const warnings = [];
   for (const path of selected.filePaths.slice(0, 200)) {
     try {
       const info = await stat(path);
       if (!info.isFile() || info.size > 10 * 1024 * 1024 || !/\.(?:png|jpe?g|gif|webp)$/iu.test(path)) throw new Error('file');
-      let target = join(stickersDirectory, basename(path));
-      try { await copyFile(path, target, 1); }
-      catch (error) {
-        if (error.code !== 'EEXIST') throw error;
-        target = join(stickersDirectory, `${basename(path, extname(path))}-${randomUUID().slice(0, 8)}${extname(path)}`);
-        await copyFile(path, target, 1);
+      let name = basename(path);
+      const shared = join(stickersDirectory, name);
+      const sharedInfo = await stat(shared).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+        return null;
+      });
+      if (sharedInfo?.isFile()) {
+        if (sharedInfo.size === info.size && (await readFile(path)).equals(await readFile(shared))) continue;
+        name = `${randomUUID().slice(0, 8)}-${name}`;
       }
+      let target = join(directory, name);
+      const localInfo = await stat(target).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+        return null;
+      });
+      if (localInfo?.isFile()) {
+        if (localInfo.size === info.size && (await readFile(path)).equals(await readFile(target))) continue;
+        target = join(directory, `${randomUUID().slice(0, 8)}-${name}`);
+      }
+      await storeMediaFile(path, target, mediaPool);
       imported++;
     } catch { warnings.push(`未添加 ${basename(path)}：文件无效、过大或无法复制。`); }
   }
@@ -642,6 +710,15 @@ ipcMain.on('companion:voice-status', (event, value) => {
     }
     return;
   }
+  if (value.kind === 'special' && value.token && value.token === exitSoundRequest &&
+      ['ended', 'error', 'stopped'].includes(value.state)) {
+    exitSoundRequest = undefined;
+    clearTimeout(exitSoundTimer);
+    exitSoundTimer = undefined;
+    app.quit();
+    return;
+  }
+  if (value.kind === 'special') return;
   settingsWindow?.webContents.send('pet:voice-status', { state: value.state, label: String(value.label || '').slice(0, 60) });
 });
 function broadcastMusic() {
@@ -691,6 +768,33 @@ function controlMusic(command) {
   return { performed: true };
 }
 ipcMain.handle('music:status', () => ({ ...musicState, mode: preferences.musicPlaylist.mode }));
+ipcMain.handle('media-pack:import', async (event, category) => {
+  if (event.sender !== settingsWindow?.webContents ||
+      !['voice', 'acapella', 'accompaniment', 'stickers'].includes(category)) {
+    throw new Error('请从对应素材页面安装匹配的素材包。');
+  }
+  if (audioImportBusy) throw new Error('正在处理素材，请稍候。');
+  audioImportBusy = true;
+  try {
+    const titles = { voice: '语音包', acapella: '清唱包', accompaniment: '伴奏歌包', stickers: '表情包' };
+    const selected = await dialog.showOpenDialog(settingsWindow, {
+      title: '安装' + titles[category], properties: ['openFile'], filters: [{ name: '素材包 ZIP', extensions: ['zip'] }],
+    });
+    if (selected.canceled) return { imported: 0, duplicates: 0, warnings: [] };
+    const normalize = async ids => {
+      const { clips } = await readVoiceCatalog();
+      return audioNormalizer.normalize(clips.filter(clip => ids.includes(clip.id)),
+        value => audioProgress({ ...value, kind: category === 'voice' ? 'voice' : 'music' }));
+    };
+    const result = await mediaPackImporter.install(selected.filePaths[0], category,
+      { voicesDirectory, manifestPath, stickersDirectory, localStickersDirectory, normalize });
+    await mediaLibrary.restore(category === 'stickers' ? 'sticker' :
+      ['acapella', 'accompaniment'].includes(category) ? 'music' : 'voice', result.ids || []);
+    voiceCatalog = await readVoiceCatalog();
+    tray?.setContextMenu(makeMenu());
+    return result;
+  } finally { audioImportBusy = false; audioProgress({ done: true }); }
+});
 let audioImportBusy = false;
 function audioProgress(value) { settingsWindow?.webContents.send('audio:progress', value); }
 async function importAudio(event, music) {
@@ -700,24 +804,23 @@ async function importAudio(event, music) {
   try {
     const selected = await dialog.showOpenDialog(settingsWindow, { title: music ? '添加本地歌曲' : '添加本地语音', properties: ['openFile', 'multiSelections'], filters: [{ name: '音频', extensions: ['mp3', 'wav', 'ogg', 'm4a'] }] });
     if (selected.canceled) return { imported: 0, warnings: [] };
-    const manifestPath = join(voicesDirectory, 'manifest.json');
     const manifest = await readJson(manifestPath, { clips: [] });
     if (!Array.isArray(manifest.clips)) throw new Error('语音清单格式不正确。');
-    const subdirectory = music ? 'music' : 'imported';
+    const subdirectory = music ? 'packs/local/accompaniment/media' : 'packs/local/voice/media';
     const directory = join(voicesDirectory, subdirectory);
     await mkdir(directory, { recursive: true });
     let imported = 0;
     const warnings = [];
     const ids = [];
     for (const path of selected.filePaths.slice(0, 200)) {
-      if (manifest.clips.length >= 200) { warnings.push('清单最多 200 项。'); break; }
+      if (manifest.clips.length >= MAX_AUDIO_ITEMS) { warnings.push(`音频清单最多 ${MAX_AUDIO_ITEMS} 项。`); break; }
       try {
         const info = await stat(path);
         if (!info.isFile() || info.size === 0 || info.size > (music ? MAX_SONG_BYTES : MAX_VOICE_BYTES) || !['.mp3', '.wav', '.ogg', '.m4a'].includes(extname(path).toLowerCase())) throw new Error('invalid');
         const id = (music ? 'song_' : 'voice_') + randomUUID().replaceAll('-', '');
         const filename = id + extname(path).toLowerCase();
-        await copyFile(path, join(directory, filename), 1);
-        manifest.clips.push({ id, label: basename(path, extname(path)).slice(0, 60), file: subdirectory + '/' + filename, group: music ? '歌曲' : '我的语音', music, random: !music });
+        await storeMediaFile(path, join(directory, filename), mediaPool);
+        manifest.clips.push({ id, label: basename(path, extname(path)).slice(0, 60), file: subdirectory + '/' + filename, group: music ? '伴奏唱歌' : '我的语音', music, random: !music });
         ids.push(id);
         ++imported;
       } catch { warnings.push(`未添加 ${basename(path)}：文件不可用或超过 ${music ? 500 : 30} MiB。`); }
@@ -736,8 +839,10 @@ ipcMain.handle('audio:normalize', async (event, kind) => {
   audioImportBusy = true;
   try {
     const catalog = await readVoiceCatalog();
-    return await audioNormalizer.normalize(catalog.clips.filter(clip => isSong(clip) === (kind === 'music')),
-      value => audioProgress({ ...value, kind }));
+    const clips = catalog.clips.filter(clip => isSong(clip) === (kind === 'music'));
+    const result = await audioNormalizer.normalize(clips, value => audioProgress({ ...value, kind, normalizing: true }));
+    voiceCatalog = result.analyzed ? await readVoiceCatalog() : catalog;
+    return { ...result, warnings: [...catalog.warnings, ...result.warnings], total: clips.length, enabled: preferences.normalizeAudio };
   } finally { audioImportBusy = false; audioProgress({ done: true }); }
 });
 ipcMain.handle('settings:read', () => ({
@@ -977,7 +1082,11 @@ ipcMain.on('pet:artwork-insets', (event, top, bottom) => {
 });
 ipcMain.on('pet:open-chat', event => { if ([petWindow?.webContents, settingsWindow?.webContents].includes(event.sender) && !petHidden) openChat(); });
 ipcMain.on('pet:open-settings', event => { if ([petWindow?.webContents, chatWindow?.webContents].includes(event.sender) && !petHidden) openSettings(); });
-ipcMain.on('pet:quit', () => app.quit());
+ipcMain.on('pet:quit', event => { if (event.sender === petWindow?.webContents) quitWithSound(); });
+ipcMain.handle('special-audio:play', (event, name) => {
+  if (event.sender !== petWindow?.webContents || !['entrance', 'drag'].includes(name)) throw new Error('特殊音效请求无效。');
+  return Boolean(playSpecialAudio(name));
+});
 ipcMain.on('pet:context-menu', event => {
   if (event.sender === petWindow?.webContents && !gameMode && !petHidden) makeMenu().popup({ window: petWindow });
 });
@@ -1003,11 +1112,17 @@ app.whenReady().then(async () => {
   if (JSON.stringify(settings) !== JSON.stringify({ ...DEFAULT_SETTINGS, ...savedSettings })) await writeJson(settingsPath, settings);
   if (!['basic', 'companion'].includes(settings.mode)) settings.mode = 'basic';
   profileMemories = validateMemories(await readJson(profileMemoryPath, []));
-  ({ voicesDirectory, stickersDirectory } = await prepareMedia({ root, userData, packaged: app.isPackaged }));
-  await mediaLibrary.load(async () => (await readJson(join(voicesDirectory, 'manifest.json'), { clips: [] })).clips || []);
+  ({ voicesDirectory, manifestPath, stickersDirectory, localStickersDirectory, loudnessDirectory, mediaPool } = await prepareMedia({ root, userData, packaged: app.isPackaged }));
+  manifestPath ??= join(voicesDirectory, 'manifest.json');
+  await mediaLibrary.load(async () => (await readJson(manifestPath, { clips: [] })).clips || []);
   try {
     const saved = await readJson(preferencesPath, {});
-    preferences = validatePreferences({ ...DEFAULT_PREFERENCES, ...saved, expressionPlaylist: saved.expressionPlaylist });
+    const migratedSpecialPlaylists = saved.specialAudioPlaylists || Object.fromEntries(['entrance', 'exit', 'drag'].map(name => {
+      const id = saved.specialAudio?.[name];
+      return [name, id ? { mode: 'repeat', ids: [id] } : DEFAULT_PREFERENCES.specialAudioPlaylists[name]];
+    }));
+    preferences = validatePreferences({ ...DEFAULT_PREFERENCES, ...saved, specialAudio: saved.specialAudioPlaylists ? saved.specialAudio : DEFAULT_PREFERENCES.specialAudio,
+      specialAudioPlaylists: migratedSpecialPlaylists, expressionPlaylist: saved.expressionPlaylist });
   }
   catch { preferences = { ...DEFAULT_PREFERENCES }; }
   if (!['auto', 'normal'].includes(preferences.portraitMode) && !Object.hasOwn(character.expressions || {}, preferences.portraitMode)) preferences.portraitMode = 'auto';
@@ -1045,21 +1160,25 @@ app.on('window-all-closed', () => {
   // This is a tray app. Closing auxiliary windows must not terminate the pet.
   if (!tray && process.platform !== 'darwin') app.quit();
 });
-app.on('before-quit', () => { quitting = true; clearInterval(topmostTimer); globalShortcut.unregisterAll(); chatController?.abort(); speechInput.stop(); updates.cancel(); });
+app.on('before-quit', () => { quitting = true; clearTimeout(exitSoundTimer); clearInterval(topmostTimer); globalShortcut.unregisterAll(); chatController?.abort(); speechInput.stop(); updates.cancel(); });
 app.on('will-quit', () => { tray?.destroy(); tray = null; });
 
 async function readVoiceCatalog() {
   try {
-    const catalog = await loadVoices(voicesDirectory, { loudnessDirectory: join(root, 'assets', 'voices'), loudnessPath });
+    const catalog = await loadVoices(voicesDirectory, { manifestPath, loudnessDirectory: loudnessDirectory || voicesDirectory, loudnessPath });
+    const voices = mediaLibrary.visible('voice', catalog.clips.filter(clip => !isSong(clip)));
+    const songs = mediaLibrary.visible('music', catalog.clips.filter(isSong));
+    const visible = new Set([...voices, ...songs]);
     return { ...catalog,
-      clips: catalog.clips.map(clip => mediaLibrary.decorate(isSong(clip) ? 'music' : 'voice', [clip])[0]),
-      groups: mediaLibrary.groups('voice', catalog.clips.filter(clip => !isSong(clip))),
-      musicGroups: mediaLibrary.groups('music', catalog.clips.filter(isSong)),
+      clips: catalog.clips.filter(clip => visible.has(clip)).map(clip => mediaLibrary.decorate(isSong(clip) ? 'music' : 'voice', [clip])[0]),
+      groups: mediaLibrary.groups('voice', voices),
+      musicGroups: mediaLibrary.groups('music', songs),
     };
   }
   catch (error) { return { clips: [], warnings: [error.message] }; }
 }
 async function readStickerCatalog() {
-  const catalog = await loadStickers(stickersDirectory);
-  return { ...catalog, stickers: mediaLibrary.decorate('sticker', catalog.stickers), groups: mediaLibrary.groups('sticker', catalog.stickers) };
+  const catalog = await loadStickers(stickersDirectory, localStickersDirectory);
+  const stickers = mediaLibrary.visible('sticker', catalog.stickers);
+  return { ...catalog, stickers: mediaLibrary.decorate('sticker', stickers), groups: mediaLibrary.groups('sticker', stickers) };
 }

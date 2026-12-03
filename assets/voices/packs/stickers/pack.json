@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "id": "stickers",
+  "title": "蓝小妹表情包",
+  "items": [
+    {
+      "id": "lanjie-001",
+      "label": "表情 001",
+      "file": "media/lanjie-001.png",
+      "animated": false,
+      "sha256": "1132c43c25fffc08bcda856e526ef36046ac538dc2ff25291669b0e7e3deed3f"
+    },
+    {
+      "id": "lanjie-002",
+      "label": "表情 002",
+      "file": "media/lanjie-002.png",
+      "animated": false,
+      "sha256": "c884285f8499d6c29a491e06c98bdd0f35371449a9690f45c9c45b5ca316be00"
+    },
+    {
+      "id": "lanjie-003",
+      "label": "表情 003",
+      "file": "media/lanjie-003.jpeg",
+      "animated": false,
+      "sha256": "f38db25796cd0c34065e83ec73fbf0e4d6f0ba8d46ce8de78e4b0a851d88f42f"
+    },
+    {
+      "id": "lanjie-004",
+      "label": "表情 004",
+      "file": "media/lanjie-004.jpeg",
+      "animated": false,
+      "sha256": "4172c30f5ac154a26fe379be5ee47373b7732988a8efb8b783a1e21b41498921"
+    },
+    {
+      "id": "lanjie-005",
+      "label": "表情 005",
+      "file": "media/lanjie-005.jpeg",
+      "animated": false,
+      "sha256": "4bb9cbf52c41223515d64acb5cd16d9e426091a7cbdb5ebb1dbd0f02eb3cd6b3"
+    },
+    {
+      "id": "lanjie-006",
+      "label": "表情 006",
+      "file": "media/lanjie-006.jpeg",
+      "animated": false,
+      "sha256": "53e89383dd19a3f61dd749293d3ac6c89cf48d59ebda764576cf4e6c447e9b14"
+    },
+    {
+      "id": "lanjie-007",
+      "label": "表情 007",
+      "file": "media/lanjie-007.gif",
+      "animated": true,
+      "sha256": "5ffa91dab2061b6c7ee7806a50e9eefab91f33273417430b2f71b48145adcd7a"
+    },
+    {
+      "id": "lanjie-008",
+      "label": "表情 008",
+      "file": "media/lanjie-008.jpeg",
+      "animated": false,
+      "sha256": "b5ecc755dbd5b394192f4f3d90b5bd75ef9fe79ac24431e0890a507480f021d4"
+    },
+    {
+      "id": "lanjie-009",
+      "label": "表情 009",
+      "file": "media/lanjie-009.png",
+      "animated": false,
+      "sha256": "2910e21ea4e7ec6893744f03fde31073cf118859659f38b4309ad069d14320ba"
+    },
+    {
+      "id": "lanjie-010",
+      "label": "表情 010",
+      "file": "media/lanjie-010.jpeg",
+      "animated": false,
+      "sha256": "e4d487ed017c6014d11eaceed62494ec77244aacdf1bbdb4b724fdb7b88dab9a"
+    },
+    {
+      "id": "lanjie-011",
+      "label": "表情 011",
+      "file": "media/lanjie-011.jpeg",
+      "animated": false,
+      "sha256": "bf5e720c7b4b5c77d7381a81be6d62c56440f97acfbcda4c96564e0eb9703934"
+    },
+    {
+      "id": "lanjie-012",
+      "label": "表情 012",
+      "file": "media/lanjie-012.jpeg",
+      "animated": false,
+      "sha256": "4387d9b7e550ad268e7b098820ab4b4a3465f05f6af3b56c27a14042f080ee89"
+    },
+    {
+      "id": "lanjie-013",
+      "label": "表情 013",
+      "file": "media/lanjie-013.jpeg",
+      "animated": false,
+      "sha256": "2de8699e74eb9b5b2f417c1cda9e40d0cd3a44d3deada8ed3f2fed3b4f6e8f58"
+    },
+    {
+      "id": "lanjie-014",
+      "label": "表情 014",
+      "file": "media/lanjie-014.png",
+      "animated": false,
+      "sha256": "811b78408f46581d164a974f19e5ea7cab2aa85651e98d9d426e2158727515e5"
+    },
+    {
+      "id": "lanjie-015",
+      "label": "表情 015",
+      "file": "media/lanjie-015.jpeg",
+      "animated": false,
+      "sha256": "a62f80333f925611f9eff5bfc03a476438d67d31c98c4cdfdf64d2456929cc78"
+    },
+    {
+      "id": "lanjie-016",
+      "label": "表情 016",
+      "file": "media/lanjie-016.gif",
+      "animated": true,
+      "sha256": "e0f8534c280adf9767d7609b73174cf2f6cf61c298c44a70814321a90be783ad"
+    },
+    {
+      "id": "lanjie-017",
+      "label": "表情 017",
+      "file": "media/lanjie-017.jpeg",
+      "animated": false,
+      "sha256": "43b89370dc9df6786b8f087b57c0ea3ac936f9f17fab586842bfbd9d728a960c"
+    },
+    {
+      "id": "lanjie-018",
+      "label": "表情 018",
+      "file": "media/lanjie-018.png",
+      "animated": false,
+      "sha256": "9fd33e9fea74ea84b2ae6c274be513cd248a8f1cf4704d1646286cb6e4196bb3"
+    },
+    {
+      "id": "lanjie-019",
+      "label": "表情 019",
+      "file": "media/lanjie-019.jpeg",
+      "animated": false,
+      "sha256": "824887c42686211ec1ad6e93006c1b7537d8d232cfa6ad770e5f4093d38c40cf"
+    },
+    {
+      "id": "lanjie-020",
+      "label": "表情 020",
+      "file": "media/lanjie-020.png",
+      "animated": false,
+      "sha256": "ee10bd244fa3d6707a4e472b4fbae1328f7d3ac561c4e6067e781929253a9962"
+    },
+    {
+      "id": "lanjie-021",
+      "label": "表情 021",
+      "file": "media/lanjie-021.png",
+      "animated": false,
+      "sha256": "3c6b6d5378072bd500cbcaa37213dc74648248813c9ab9f7bcbc9b3ed110c053"
+    },
+    {
+      "id": "lanjie-022",
+      "label": "表情 022",
+      "file": "media/lanjie-022.png",
+      "animated": false,
+      "sha256": "242b16fbbba52df658ad35a3840059312502f95200aab844ed56f621db516c2b"
+    },
+    {
+      "id": "lanjie-023",
+      "label": "表情 023",
+      "file": "media/lanjie-023.jpeg",
+      "animated": false,
+      "sha256": "03c119d6ca24849e68b5980cdbb6ad55e96fdb3f962439fa9edab7ffcaa959a8"
+    },
+    {
+      "id": "lanjie-024",
+      "label": "表情 024",
+      "file": "media/lanjie-024.png",
+      "animated": false,
+      "sha256": "0785e7d89e75e9d60746b9e24631ef93d07cd74d0517e1a0f5e05ae8aab9a91b"
+    },
+    {
+      "id": "lanjie-025",
+      "label": "表情 025",
+      "file": "media/lanjie-025.png",
+      "animated": false,
+      "sha256": "c2a212a06f72f6a76e34acb92dfee23f417a189a3aeb734b0f2c98bfee24a61e"
+    },
+    {
+      "id": "lanjie-026",
+      "label": "表情 026",
+      "file": "media/lanjie-026.jpeg",
+      "animated": false,
+      "sha256": "999881536d7d4195ceef0e421a6571ce2faa23e552ef9d4b0878aaa333c637dd"
+    },
+    {
+      "id": "lanjie-027",
+      "label": "表情 027",
+      "file": "media/lanjie-027.png",
+      "animated": false,
+      "sha256": "7a2bb027bd0eea07a6539e0bbbd9e8505aac3d52e8c5b90639b820315dc2537a"
+    },
+    {
+      "id": "lanjie-028",
+      "label": "表情 028",
+      "file": "media/lanjie-028.jpeg",
+      "animated": false,
+      "sha256": "ba1d286f356084e89c053236777f1e34f6d57b59e2364f915a55a2a5d1883ac2"
+    },
+    {
+      "id": "lanjie-029",
+      "label": "表情 029",
+      "file": "media/lanjie-029.jpeg",
+      "animated": false,
+      "sha256": "3b3a7b6ac3eb0d8400f1c10c1dd3fc33ae143d18b35f6c1dade9f999fb4a8ab5"
+    },
+    {
+      "id": "lanjie-030",
+      "label": "表情 030",
+      "file": "media/lanjie-030.png",
+      "animated": false,
+      "sha256": "dc42bf35806d3bd215303e1f9b045ca937eaef51540bb8a57885f4dc3be1d0a4"
+    },
+    {
+      "id": "lanjie-031",
+      "label": "表情 031",
+      "file": "media/lanjie-031.jpeg",
+      "animated": false,
+      "sha256": "b90a706020623d299dc7fe6861efd2998de697b5832e5d67d5d8a54e33b6fcbf"
+    },
+    {
+      "id": "lanjie-032",
+      "label": "表情 032",
+      "file": "media/lanjie-032.jpeg",
+      "animated": false,
+      "sha256": "7f2aa0418f4b00a3536b5d008db94fc2f46334437946efb75e958882190704e9"
+    },
+    {
+      "id": "lanjie-033",
+      "label": "表情 033",
+      "file": "media/lanjie-033.jpeg",
+      "animated": false,
+      "sha256": "ae1077cb1af02e5cc3eb002745fd554c71226c726a73fa637c44b897223cef50"
+    },
+    {
+      "id": "lanjie-034",
+      "label": "表情 034",
+      "file": "media/lanjie-034.jpeg",
+      "animated": false,
+      "sha256": "6b4a956fd633298deb0491de75a0bf14cf257553fb53f38267fa2a99f4d3f589"
+    },
+    {
+      "id": "lanjie-035",
+      "label": "表情 035",
+      "file": "media/lanjie-035.jpeg",
+      "animated": false,
+      "sha256": "2f2ac620d132db17349988124d3e6b933fab4fb7eb738aca142a6e473ac8e2ef"
+    },
+    {
+      "id": "lanjie-036",
+      "label": "表情 036",
+      "file": "media/lanjie-036.png",
+      "animated": false,
+      "sha256": "c02b0d0441dfa120ef1e2c604832c6ef84fa70a2b70accca31e30acb9b6e828d"
+    },
+    {
+      "id": "lanjie-037",
+      "label": "表情 037",
+      "file": "media/lanjie-037.png",
+      "animated": false,
+      "sha256": "990d2af40d3514d5985f937382a0f9144d831358f43459b1ee414256abdf7dc7"
+    },
+    {
+      "id": "lanjie-038",
+      "label": "表情 038",
+      "file": "media/lanjie-038.png",
+      "animated": false,
+      "sha256": "79af041723305668919e621e88b815cb289187e9e039884bea1adb8a3af77f13"
+    },
+    {
+      "id": "lanjie-039",
+      "label": "表情 039",
+      "file": "media/lanjie-039.gif",
+      "animated": true,
+      "sha256": "532c8cc809828deb35dab907144ddc32b5ddb94eefb6aa490d50c604cc131711"
+    },
+    {
+      "id": "lanjie-040",
+      "label": "表情 040",
+      "file": "media/lanjie-040.jpeg",
+      "animated": false,
+      "sha256": "23fa50af36a2cd1e3ce856748bfa570a69fb57edcff2b40b696d2f665b47cbfa"
+    },
+    {
+      "id": "lanjie-041",
+      "label": "表情 041",
+      "file": "media/lanjie-041.jpeg",
+      "animated": false,
+      "sha256": "5f89708c1791e8d2f198c7363336d7bfbfa38a414278ac8c86384348e7c27b81"
+    },
+    {
+      "id": "lanjie-042",
+      "label": "表情 042",
+      "file": "media/lanjie-042.jpeg",
+      "animated": false,
+      "sha256": "1cfac941bfe56fe788d216eb1dd1a06439cc775cca216019605db9f3438449cd"
+    },
+    {
+      "id": "lanjie-043",
+      "label": "表情 043",
+      "file": "media/lanjie-043.png",
+      "animated": false,
+      "sha256": "de5c8843da5821e5b3f8e4f933a0b4192e768fdcefff6168d43ccd1d79f44466"
+    },
+    {
+      "id": "lanjie-044",
+      "label": "表情 044",
+      "file": "media/lanjie-044.png",
+      "animated": false,
+      "sha256": "d1ecfe7b93e79df4f5f77a6a46b51d397b63ea58fbff23cbfa3c5aa0cfc7f6c9"
+    },
+    {
+      "id": "lanjie-045",
+      "label": "表情 045",
+      "file": "media/lanjie-045.png",
+      "animated": false,
+      "sha256": "97d81317c709e770ccf090f8f1e3a5aed0d3f8bb3adb78c67269527d8578e1de"
+    },
+    {
+      "id": "lanjie-046",
+      "label": "表情 046",
+      "file": "media/lanjie-046.jpeg",
+      "animated": false,
+      "sha256": "b2182585532361b77cfc523d4abf86788b9a2b56060e5842e6bbf4500c7fcf46"
+    },
+    {
+      "id": "lanjie-047",
+      "label": "表情 047",
+      "file": "media/lanjie-047.gif",
+      "animated": true,
+      "sha256": "5baf7e7a986748af1bf65bd061ffbc3a1bc82d6571063549b88227ab20608ee0"
+    },
+    {
+      "id": "lanjie-048",
+      "label": "表情 048",
+      "file": "media/lanjie-048.jpeg",
+      "animated": false,
+      "sha256": "8b523b2515065a444de119a479e25808d72937451825dca1be2b14157b5265f4"
+    },
+    {
+      "id": "lanjie-049",
+      "label": "表情 049",
+      "file": "media/lanjie-049.jpeg",
+      "animated": false,
+      "sha256": "b0ee677ef7e7755b58c93e7faec493ed4c3c748d027d190def94e5e850a9c650"
+    },
+    {
+      "id": "lanjie-050",
+      "label": "表情 050",
+      "file": "media/lanjie-050.png",
+      "animated": false,
+      "sha256": "4cc3c18fad32ed8c216ab024f2d49e3ace476d7342fbbcbf230595782f312e09"
+    },
+    {
+      "id": "lanjie-051",
+      "label": "表情 051",
+      "file": "media/lanjie-051.jpeg",
+      "animated": false,
+      "sha256": "37e944e40e7e574e8283ad739a6cd79244b9b13af2008464cc9b14610bafba74"
+    },
+    {
+      "id": "lanjie-052",
+      "label": "表情 052",
+      "file": "media/lanjie-052.png",
+      "animated": false,
+      "sha256": "2e0aa12ab9a64ab4545ea24c7b6d9de6928d27658e5d3b06d8a43bdedd735b7d"
+    },
+    {
+      "id": "lanjie-053",
+      "label": "表情 053",
+      "file": "media/lanjie-053.jpeg",
+      "animated": false,
+      "sha256": "f1b86e8956f04307ac01d502cbcf9c2d4728c7055e38d72e63f5c7f181a29d5d"
+    },
+    {
+      "id": "lanjie-054",
+      "label": "表情 054",
+      "file": "media/lanjie-054.jpeg",
+      "animated": false,
+      "sha256": "83810266d35885f432e7925a897ce2c0040799697061bb18c8efdb46cc8361bf"
+    },
+    {
+      "id": "lanjie-055",
+      "label": "表情 055",
+      "file": "media/lanjie-055.png",
+      "animated": false,
+      "sha256": "5374fadf5bfa169cf1f98d5e63faa2df39d69983bdf129cf49b0b53c427edde1"
+    }
+  ]
+}

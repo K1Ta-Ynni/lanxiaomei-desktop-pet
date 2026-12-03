@@ -29,6 +29,7 @@ let dragging = false, sleeping = false;
 let pointerId, downAt, greetingTimer, actionTimer;
 let helloSequence = 0;
 let audioContext, audioSource, voiceGain;
+let specialAudio;
 let suspended = false;
 let clickThrough = false;
 const portrait = pet.querySelector('img');
@@ -407,6 +408,7 @@ function applyDesktopState(state) {
     clearTimeout(expressionTimer);
     portrait.dataset.expression = '';
     stopVoice();
+    specialAudio?.pause();
     model?.refresh();
     clearTimeout(greetingTimer);
     clearTimeout(actionTimer);
@@ -455,6 +457,7 @@ function applyPreferences(value) {
   else syncMicrophone();
   document.querySelector('#music-widget').dataset.density = preferences.scale < 0.85 ? 'compact' : preferences.scale < 1.2 ? 'standard' : 'full';
   if (audio) { audio.volume = preferences.volume; audio.muted = preferences.muted; }
+  if (specialAudio) { specialAudio.volume = preferences.volume; specialAudio.muted = preferences.muted; }
   if (voiceGain) voiceGain.gain.value = 10 ** ((preferences.normalizeAudio ? activeClip?.gainDb || 0 : 0) / 20);
   if (wasPreloading !== undefined && wasPreloading !== resourceOption('preloadExpressions')) {
     if (resourceOption('preloadExpressions')) void preloadExpressionImages().then(() => { scheduleBlink(); scheduleRestingExpression(); });
@@ -621,6 +624,7 @@ pet.addEventListener('pointerup', event => {
   if (!dragging) void window.petApp.executeInteraction({ type: 'greet' }).catch(error => notice(error.message));
   else {
     model?.move('drag');
+    void window.petApp.playSpecialAudio('drag').catch(() => {});
     showExpression(Math.random() < 0.5 ? 'surprised' : 'confused', 1300);
   }
   downAt = undefined;
@@ -711,7 +715,11 @@ window.petApp.onRename(name => { document.title = name; });
 window.petApp.onExpression(id => showExpression(id, 2000));
 window.petApp.onDesktopState(applyDesktopState);
 window.petApp.onPreferences(applyPreferences);
-window.petApp.onVolume(value => { preferences.volume = value; if (audio) audio.volume = value; });
+window.petApp.onVolume(value => {
+  preferences.volume = value;
+  if (audio) audio.volume = value;
+  if (specialAudio) specialAudio.volume = value;
+});
 window.petApp.onNotice(notice);
 window.petApp.onChatReply(reply => {
   notice(reply.text + (reply.truncated ? '…' : ''), 10000);
@@ -750,6 +758,24 @@ window.petApp.onAction(id => {
   notice({ greet: '蓝小妹在这里～', jump: '嘿！', sway: '晃一晃，放松一下。' }[id] || '');
 });
 window.petApp.onVoice(clip => { ++helloSequence; void playVoice(clip); });
+window.petApp.onSpecialAudio(({ eventName, requestId, clip }) => {
+  if (eventName !== 'exit' && (suspended || sleeping)) return;
+  specialAudio?.pause();
+  const player = new Audio(clip.src);
+  specialAudio = player;
+  player.volume = preferences.volume;
+  player.muted = preferences.muted;
+  function finish(state) {
+    if (specialAudio !== player) return;
+    specialAudio = undefined;
+    player.pause();
+    if (requestId) window.petApp.voiceStatus({ state, kind: 'special', token: requestId });
+  }
+  player.onended = () => finish('ended');
+  player.onerror = () => finish('error');
+  if (eventName === 'entrance') notice(clip.text || clip.label, Math.max(1400, clip.duration * 1000 + 500));
+  void player.play().catch(() => finish('error'));
+});
 window.petApp.onMusicControl(command => {
   if (!audio || activeClip?.kind !== 'music' || activeClip.token !== command.token) return;
   if (command.action === 'stop') { stopVoice(); if (stickerDisplay.hidden) bubble.hidden = true; }
@@ -814,7 +840,9 @@ async function load() {
     try {
       const { clips } = await window.petApp.voices();
       const entrances = clips.filter(clip => clip.group === '入场语音' && !isSong(clip));
-      if (entrances.length && startupSequence === helloSequence && !suspended && !sleeping && !audio) {
+      if (startupSequence !== helloSequence || suspended || sleeping || audio) return;
+      const customEntrance = await window.petApp.playSpecialAudio('entrance');
+      if (!customEntrance && entrances.length && startupSequence === helloSequence && !suspended && !sleeping && !audio) {
         const clip = entrances[Math.floor(Math.random() * entrances.length)];
         await window.petApp.playVoice(clip.id);
       }
